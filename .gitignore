@@ -1,0 +1,9 @@
+node_modules/
+.netlify/
+dist/
+dist.zip
+extracted_assets/
+extracted_images/
+src/assets/images/
+screenshots/
+scratch/
