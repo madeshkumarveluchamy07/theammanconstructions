@@ -26,7 +26,6 @@ export default function ServicesPage({ onBookCall }) {
       <ServicesApproach />
       <ServicesDivisions
         onEstimate={(serviceName) => onBookCall && onBookCall(serviceName)}
-        onBrochure={(serviceName) => onBookCall && onBookCall(serviceName)}
       />
       <ServicesMaterials />
       <FeaturedProjects

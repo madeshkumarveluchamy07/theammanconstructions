@@ -22,9 +22,9 @@ const faqs = [
   },
   {
     id: 4,
-    question: 'How can outstation or NRI homeowners monitor site construction progress?',
+    question: 'How do you protect hillside homes against monsoon dampness and mountain cold?',
     answer:
-      'Every project follows a transparent milestone-based billing schedule supported by weekly geo-tagged photo reports, aerial drone walkthroughs, material test certificates, and stage-wise engineering sign-offs.',
+      'We build with locally chiseled Palani granite masonry, crystalline waterproofing admixtures, breathable hydraulic mortars, double-glazed thermal windows, and kiln-seasoned timber engineered to resist heavy fog, monsoons, and winter frost.',
   },
   {
     id: 5,

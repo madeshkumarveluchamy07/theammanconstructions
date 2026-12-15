@@ -184,11 +184,11 @@ export default function ProjectsSignatureSpotlight({ projects = [], onOpenDetail
                               className="text-uppercase fw-bold"
                               style={{ fontSize: '10.5px', letterSpacing: '0.07em', color: '#6B7280' }}
                             >
-                              Elevation
+                              Topology
                             </span>
                           </div>
                           <span className="fw-semibold d-block" style={{ fontSize: '13.5px', color: '#111827' }}>
-                            {project.elevation}
+                            {project.topology}
                           </span>
                         </div>
                       </div>

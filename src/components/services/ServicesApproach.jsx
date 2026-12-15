@@ -10,14 +10,14 @@ const phases = [
   },
   {
     number: '02',
-    tag: 'PHASE 02 • ~4–6 WEEKS',
+    tag: 'PHASE 02 • ~4–8 WEEKS',
     title: 'DESIGN & SANCTIONS',
     description:
       'Vastu-aligned architectural layouts, solar exposure optimization, and end-to-end Hill Area Conservation Authority (HACA) clearance.',
   },
   {
     number: '03',
-    tag: 'PHASE 03 • ~6–12 MONTHS',
+    tag: 'PHASE 03 • ~9–15 MONTHS',
     title: 'HEAVY\nCONSTRUCTION',
     description:
       'Basalt foundation trenching, anti-monsoon retaining beams, structural framing, thermal envelopes, and stone masonry coursing.',
@@ -27,7 +27,7 @@ const phases = [
     tag: 'PHASE 04 • ~2–4 WEEKS',
     title: 'HANDOVER &\nWARRANTY',
     description:
-      '300-point quality audit, electrical load testing, municipal completion certificates, and issuing the 10-year warranty package.',
+      '300-point quality audit, electrical load testing, municipal completion certificates, and issuing a year of defect liability period.',
   },
 ];
 

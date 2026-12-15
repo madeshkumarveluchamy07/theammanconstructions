@@ -130,11 +130,11 @@ export default function ProjectDetailModal({ project, onClose, onBookSimilar }) 
                 <div className="d-flex align-items-center justify-content-center justify-content-lg-start gap-1 mb-1">
                   <Mountain size={13} color="#FC3F04" />
                   <span className="text-uppercase fw-bold" style={{ fontSize: '10px', color: '#6B7280' }}>
-                    Altitude
+                    Topology
                   </span>
                 </div>
                 <span className="fw-semibold d-block" style={{ fontSize: '13px', color: '#111827' }}>
-                  {project.elevation}
+                  {project.topology}
                 </span>
               </div>
             </div>

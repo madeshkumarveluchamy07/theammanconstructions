@@ -4,35 +4,35 @@ import { Mountain, ShieldCheck, Leaf, Wrench } from 'lucide-react';
 const pillars = [
   {
     id: 1,
-    icon: Mountain,
-    tag: '01 / FOUNDATION',
-    title: 'LOCAL GEOLOGY &\nVASTU',
+    icon: Wrench,
+    tag: '01 / MASONRY & CRAFT',
+    title: 'BESPOKE HILLSIDE\nCONSTRUCTION',
     description:
-      'Contour-adaptive stepped-strip foundations that anchor securely into bedrocks, paired with pure classical directional Vastu for positive spatial energy.',
+      'Hand-chiseled Palani blue-grey granite masonry, lime-stabilized mortars, seasoned Nilgiri cedar, and treated teak engineered specifically for enduring hillside homes.',
   },
   {
     id: 2,
     icon: ShieldCheck,
-    tag: '03 / GOVERNANCE',
+    tag: '02 / APPROVALS & TRUST',
     title: 'TURNKEY PRECISION &\nTRUST',
     description:
-      'Complete liaison with Kodaikanal Municipality, Hill Area Conservation Authority (HACA), and environmental bureaus alongside milestone-driven billing transparency.',
+      'Complete liaison with Kodaikanal Municipality, Hill Area Conservation Authority (HACA), and statutory clearances alongside milestone-driven billing transparency.',
   },
   {
     id: 3,
-    icon: Leaf,
-    tag: '04 / STEWARDSHIP',
-    title: 'ECOLOGICAL\nPRESERVATION',
+    icon: Mountain,
+    tag: '03 / SITE ENGINEERING',
+    title: 'LOCAL GEOLOGY &\nVASTU',
     description:
-      'Zero-cut balanced slope excavation, preservation of existing Shola flora, advanced thermal ceiling insulation, and decentralized mountain septic ecosystems.',
+      'Contour-adaptive stepped-strip foundations anchored securely into bedrock, paired with classical directional Vastu for natural daylight and positive spatial energy.',
   },
   {
     id: 4,
-    icon: Wrench,
-    tag: '02 / CRAFT',
-    title: 'BESPOKE HILLSIDE\nMASONRY',
+    icon: Leaf,
+    tag: '04 / SUSTAINABILITY',
+    title: 'SUSTAINABLE\nCONSTRUCTION',
     description:
-      'Hand-chiseled Palani blue-grey granite stone coursing, lime-stabilized mortars, seasoned Nilgiri cedar, and treated Burmese teak designed to age gracefully over centuries.',
+      'Low-impact balanced slope excavation, rainwater harvesting systems, thermal envelope insulation, and responsibly sourced materials built in harmony with the Palani hills.',
   },
 ];
 

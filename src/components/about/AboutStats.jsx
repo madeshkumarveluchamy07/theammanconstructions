@@ -3,9 +3,9 @@ import { RollingDigit } from '../RollingDigit';
 
 const statsData = [
   { value: '37', suffix: '+', label: 'years of\nExperience', direction: 'up', delay: 0.08 },
-  { value: '50', suffix: '+', label: 'Projects\nCompleted', direction: 'down', delay: 0.2 },
-  { value: '5.2', suffix: 'Million', label: 'Sq.Ft.\nDelivered', direction: 'up', delay: 0.32, isMillion: true },
-  { value: '99', suffix: '%', label: 'Client\nSatisfaction', direction: 'down', delay: 0.44 },
+  { value: '100', suffix: '+', label: 'Projects\nCompleted', direction: 'down', delay: 0.2 },
+  { value: '150', suffix: 'K+', label: 'Sq.Ft.\nDelivered', direction: 'up', delay: 0.32 },
+  { value: '300', suffix: '+', label: 'Quality\nCheckpoints', direction: 'down', delay: 0.44 },
 ];
 
 /**

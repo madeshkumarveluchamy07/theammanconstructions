@@ -184,9 +184,9 @@ export default function StatsBanner() {
           title="Click to replay counter animation"
         >
           <div className="row g-3 g-md-0 text-center align-items-center">
-            {/* Stat 1: 50+ -> Scrolls UPSIDE */}
+            {/* Stat 1: 100+ */}
             <CounterColumn 
-              value="50"
+              value="100"
               suffix="+"
               label={"Projects\nCompleted"}
               direction="up"
@@ -195,30 +195,29 @@ export default function StatsBanner() {
               hasDivider={true}
             />
 
-            {/* Stat 2: 5.2 Million -> Scrolls DOWNSIDE */}
+            {/* Stat 2: 150K+ (1,50,000 Sq.Ft.) */}
             <CounterColumn 
-              value="5.2"
-              suffix="Million"
+              value="150"
+              suffix="K+"
               label={"Sq.Ft.\nDelivered"}
               direction="down"
               isAnimated={isAnimated}
               delay={0.25}
               hasDivider={true}
-              isMillion={true}
             />
 
-            {/* Stat 3: 99% -> Scrolls UPSIDE */}
+            {/* Stat 3: 300+ Quality Checkpoints */}
             <CounterColumn 
-              value="99"
-              suffix="%"
-              label={"Client\nSatisfaction"}
+              value="300"
+              suffix="+"
+              label={"Quality\nCheckpoints"}
               direction="up"
               isAnimated={isAnimated}
               delay={0.4}
               hasDivider={true}
             />
 
-            {/* Stat 4: 37+ -> Scrolls DOWNSIDE */}
+            {/* Stat 4: 37+ */}
             <CounterColumn 
               value="37"
               suffix="+"

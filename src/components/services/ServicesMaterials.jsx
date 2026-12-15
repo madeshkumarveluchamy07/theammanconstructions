@@ -1,39 +1,68 @@
 import React from 'react';
-import { Mountain, SquareStack, Snowflake, Trees } from 'lucide-react';
+import {
+  ShieldCheck,
+  PackageCheck,
+  ClipboardCheck,
+  Hammer,
+  Landmark,
+  Cpu,
+  PaintRoller,
+} from 'lucide-react';
 
 const standards = [
   {
     id: 1,
-    icon: Mountain,
-    title: 'ANCESTRAL BASALT &\nGRANITE',
+    icon: ShieldCheck,
+    title: 'DURABILITY &\nPERFORMANCE',
     description:
-      'Locally chiseled Palani rock masonry provides extraordinary thermal mass, retaining sunlight during frosty winters and blending naturally into the highland topography.',
+      'Prioritising structural integrity, mountain weather resistance, and long-term performance engineered to endure relentless monsoons and frost cycles.',
   },
   {
     id: 2,
-    icon: SquareStack,
-    title: 'STEPPED HILL-SLOPE\nFOOTINGS',
+    icon: PackageCheck,
+    title: 'MATERIAL SELECTION &\nSOURCING',
     description:
-      'Graduated foundation pads anchored directly into hard bedrock strata eliminate unequal settlement and shield against severe monsoon hillside mudslides.',
+      'Carefully selected, strength-verified cement, reinforcement steel, granite aggregates, and timber suited strictly to project terrain requirements.',
   },
   {
     id: 3,
-    icon: Snowflake,
-    title: 'MONSOON & FROST\nSHIELDING',
+    icon: ClipboardCheck,
+    title: 'QUALITY\nASSURANCE',
     description:
-      'Integrated multi-layer breathable vapor barriers, crystalline waterproofing admixtures, and frost-resistant elastomeric mortar protect against sub-zero masonry spalling.',
+      'Continuous stage-by-stage monitoring of material test standards, mix ratios, and site workmanship throughout every phase of project execution.',
   },
   {
     id: 4,
-    icon: Trees,
-    title: 'HIGHLAND SOURCED\nTIMBER',
+    icon: Hammer,
+    title: 'QUALITY\nCRAFTSMANSHIP',
     description:
-      'Sustainably harvested and kiln-seasoned cedar, reclaimed estate teak, and pressure-treated pine formulated to resist alpine dry rot and high-humidity mold.',
+      'Skilled masonry and precision carpentry delivered with unwavering attention to structural alignment, tight joinery tolerances, and enduring finish.',
+  },
+  {
+    id: 5,
+    icon: Landmark,
+    title: 'TRADITIONAL BUILDING\nTECHNIQUES',
+    description:
+      'Incorporating hand-dressed Palani granite stone masonry, seasoned timber framing, lime mortars, and time-proven regional construction methods.',
+  },
+  {
+    id: 6,
+    icon: Cpu,
+    title: 'MODERN CONSTRUCTION\nTECHNOLOGY',
+    description:
+      'Integrating contemporary waterproofing systems, thermally broken glazing, reinforced anchoring, and precision structural engineering practices.',
+  },
+  {
+    id: 7,
+    icon: PaintRoller,
+    title: 'FINISHING &\nDETAILING',
+    description:
+      'Maintaining exacting architectural standards across stone and wood flooring, bespoke joinery, moisture-shield plastering, painting, and fixtures.',
   },
 ];
 
 /**
- * "MOUNTAIN-TOUGHENED STANDARDS / MATERIALS & CRAFTSMANSHIP" 4-card section.
+ * "MOUNTAIN-TOUGHENED STANDARDS / MATERIALS & CRAFTSMANSHIP" 7-card grid (4 top + 3 centered bottom on desktop).
  */
 export default function ServicesMaterials() {
   return (
@@ -67,8 +96,8 @@ export default function ServicesMaterials() {
           </p>
         </div>
 
-        {/* 4 White Standard Cards */}
-        <div className="row g-4 align-items-stretch">
+        {/* 7 White Standard Cards (4 top + 3 centered bottom on lg+) */}
+        <div className="row g-4 align-items-stretch justify-content-center">
           {standards.map((item) => {
             const IconComp = item.icon;
             return (
@@ -98,7 +127,7 @@ export default function ServicesMaterials() {
                     className="fw-bold text-uppercase mb-3"
                     style={{
                       fontFamily: 'var(--font-body)',
-                      fontSize: '17px',
+                      fontSize: '16.5px',
                       lineHeight: 1.32,
                       color: '#111827',
                       whiteSpace: 'pre-line',

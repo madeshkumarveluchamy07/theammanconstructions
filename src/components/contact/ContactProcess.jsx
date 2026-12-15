@@ -21,7 +21,7 @@ const steps = [
   {
     number: '03',
     icon: ClipboardCheck,
-    title: 'FREE SITE VISIT & BOQ',
+    title: 'SITE VISIT',
     subtitle: 'DETAILED ESTIMATE',
     description:
       'We physically survey your mountain site, evaluate soil density and retaining wall needs, and hand over a line-by-line itemized quote.',

@@ -1,39 +1,38 @@
 import React from 'react';
-import { Compass, ShieldCheck, Camera, Award, Phone, ArrowRight } from 'lucide-react';
+import { Compass, ShieldCheck, ClipboardCheck, Award, Phone, ArrowRight } from 'lucide-react';
 
 const assurances = [
   {
     id: 1,
     icon: Compass,
     tag: '01 / GEOTECHNICAL',
-    title: 'TOPOGRAPHIC LIDAR\n& SOIL AUDIT',
+    title: 'SOIL & SLOPE\nSTABILITY AUDIT',
     description:
-      'Every estate begins with sub-surface bedrock profiling and natural contour runoff modeling before a single stone is laid.',
+      'Every estate begins with sub-surface bedrock profiling, soil bearing analysis, and natural contour runoff modeling before a single stone is laid.',
   },
   {
     id: 2,
     icon: ShieldCheck,
     tag: '02 / APPROVALS',
-    tagColor: '#FC3F04',
-    title: '100% HACA & AAA\nCOMPLIANCE',
+    title: '100% MUNICIPALITY &\nCOLLECTORATE APPROVALS',
     description:
-      'Complete municipal clearances, Hill Area Conservation Authority sanctions, and ecological boundary approvals managed end-to-end.',
+      'Complete Kodaikanal Municipality permits, District Collectorate sanctions, Hill Area Conservation Authority clearances, and boundary approvals managed end-to-end.',
   },
   {
     id: 3,
-    icon: Camera,
+    icon: ClipboardCheck,
     tag: '03 / TRANSPARENCY',
-    title: 'WEEKLY DRONE &\nMILESTONE LOGS',
+    title: 'MILESTONE PROGRESS &\nSTAGE LOGS',
     description:
-      'Remote NRIs and outstation estate owners track real-time site progress through geo-tagged drone feeds and stage inspections.',
+      'Remote and outstation estate owners track real-time site progress through geo-tagged stage photographs and verified engineering inspection reports.',
   },
   {
     id: 4,
     icon: Award,
-    tag: '04 / GUARANTEE',
-    title: '10-YEAR STRUCTURAL\nWARRANTY',
+    tag: '04 / ASSURANCE',
+    title: '10-YEAR STRUCTURAL\nINTEGRITY',
     description:
-      'Backed by our post-handover 300-point engineering quality certificate covering retaining structures, masonry, and damp proofing.',
+      'Backed by our post-handover 300-point engineering quality verification covering stone retaining structures, masonry coursing, and damp proofing.',
   },
 ];
 
@@ -174,7 +173,7 @@ export default function ProjectsAssurance({ onBookAssessment }) {
                   color: '#FFFFFF',
                 }}
               >
-                SCHEDULE A <span className="text-orange">FREE PLOT VISIT</span> &amp; BOQ
+                SCHEDULE A <span className="text-orange">SITE VISIT</span>
               </h3>
 
               <p
@@ -187,14 +186,14 @@ export default function ProjectsAssurance({ onBookAssessment }) {
                   color: 'rgba(255, 255, 255, 0.82)',
                 }}
               >
-                Walk your land with our chief civil engineer to evaluate slope stability, sun path, retaining needs, and estimated construction cost.
+                Walk your land with our chief civil engineer to evaluate slope stability, sun path, retaining needs, and estimated construction scope.
               </p>
             </div>
 
             <div className="col-12 col-lg-5 d-flex flex-wrap align-items-center justify-content-center justify-content-lg-end gap-3">
               <button
                 type="button"
-                onClick={() => onBookAssessment && onBookAssessment('Site Visit & BOQ Estimate')}
+                onClick={() => onBookAssessment && onBookAssessment('Site Visit Consultation')}
                 className="btn-brand-orange text-uppercase d-inline-flex align-items-center gap-2"
                 style={{
                   padding: '12px 24px',

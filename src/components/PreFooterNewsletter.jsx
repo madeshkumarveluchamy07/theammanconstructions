@@ -25,10 +25,10 @@ export default function PreFooterNewsletter() {
     >
       <div className="container-custom">
         <div className="row align-items-center g-4 justify-content-between text-center text-lg-start">
-          {/* Left: Mission & ISO Badge */}
+          {/* Left: Mission Statement */}
           <div className="col-12 col-lg-6 mobile-center-content">
             <p 
-              className="mb-3 fw-light mx-auto mx-lg-0"
+              className="mb-0 fw-light mx-auto mx-lg-0"
               style={{
                 fontFamily: 'var(--font-body)',
                 fontSize: '16px',
@@ -39,21 +39,6 @@ export default function PreFooterNewsletter() {
             >
               Building enduring hillside spaces with integrity, craftsmanship, and timeless harmony with the Nilgiri and Palani hills ecosystem.
             </p>
-            <div className="d-flex justify-content-center justify-content-lg-start align-items-center">
-              <span 
-                className="px-3 py-1 rounded-1 text-uppercase fw-semibold"
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '12px',
-                  letterSpacing: '0.12em',
-                  color: 'var(--color-primary-orange)',
-                  backgroundColor: 'rgba(252, 63, 4, 0.12)',
-                  border: '1px solid rgba(252, 63, 4, 0.35)',
-                }}
-              >
-                ISO 9001:2015
-              </span>
-            </div>
           </div>
 
           {/* Right: Newsletter Signup Form */}

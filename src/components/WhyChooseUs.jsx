@@ -19,7 +19,7 @@ const reasons = [
     id: 2,
     icon: ShieldCheck,
     title: 'QUALITY ASSURANCE',
-    description: 'ISO 9001:2015 certified, ensuring premium quality in every project.',
+    description: 'Rigorous 300-point engineering quality audits at every stage of construction.',
   },
   {
     id: 3,
