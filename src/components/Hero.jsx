@@ -49,10 +49,10 @@ export default function Hero({ onExplore }) {
                 color: "#FFFFFF",
               }}
             >
-              BEST CONSTRUCTION
+              THE AMMAN
               <br />
               <span style={{ color: "var(--color-primary-orange)" }}>
-                COMPANY IN KODAIKANAL
+                CONSTRUCTIONS
               </span>
             </h1>
 
