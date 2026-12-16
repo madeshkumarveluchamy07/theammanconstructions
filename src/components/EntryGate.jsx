@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import mountainSunriseImg from '../assets/The Amman Constructions Mountain Sunrise (1).webp';
+import starLogoImg from '../assets/star_logo_transparent.png';
 
 /**
  * Full-screen welcome entry screen featuring "The Amman Constructions Mountain Sunrise (1)".
- * Desktop: light frosted circular "CLICK HERE" badge smoothly following the cursor.
- * Touch / Keyboard: light frosted circular "CLICK HERE" prompt centered near the bottom.
+ * Desktop: company star emblem with "CLICK HERE" below it smoothly following the cursor.
+ * Touch / Keyboard: company star emblem with "CLICK HERE" centered near the bottom.
  */
 export default function EntryGate({ onEnter }) {
   const [isLeaving, setIsLeaving] = useState(false);
@@ -98,43 +99,31 @@ export default function EntryGate({ onEnter }) {
         className="entry-gate-image"
       />
 
-      {/* Desktop: Light Frosted Round Circle ("CLICK HERE") following cursor */}
+      {/* Desktop: Company Star Logo ("CLICK HERE" below) following cursor */}
       <div
         ref={cursorRef}
         className={`entry-cursor-follower${cursorVisible ? ' is-active' : ''}${isPressed ? ' is-pressed' : ''}`}
         aria-hidden="true"
       >
-        <div className="entry-circle-badge">
-          <svg className="entry-circle-orbit" viewBox="0 0 124 124" aria-hidden="true">
-            <circle
-              cx="62"
-              cy="62"
-              r="59"
-              fill="none"
-              stroke="rgba(255, 255, 255, 0.55)"
-              strokeWidth="1"
-              strokeDasharray="4 6"
-            />
-          </svg>
-          <span className="entry-circle-text">CLICK HERE</span>
+        <div className="entry-logo-badge">
+          <img
+            src={starLogoImg}
+            alt=""
+            className="entry-logo-img"
+          />
+          <span className="entry-logo-text">CLICK HERE</span>
         </div>
       </div>
 
-      {/* Touch / Keyboard Fallback: Light Round Circle anchored bottom-center */}
+      {/* Touch / Keyboard Fallback: Company Star Logo anchored bottom-center */}
       <div className="entry-touch-cta" aria-hidden="true">
-        <div className="entry-circle-badge entry-circle-badge--touch">
-          <svg className="entry-circle-orbit" viewBox="0 0 124 124" aria-hidden="true">
-            <circle
-              cx="62"
-              cy="62"
-              r="59"
-              fill="none"
-              stroke="rgba(255, 255, 255, 0.55)"
-              strokeWidth="1"
-              strokeDasharray="4 6"
-            />
-          </svg>
-          <span className="entry-circle-text">CLICK HERE</span>
+        <div className="entry-logo-badge entry-logo-badge--touch">
+          <img
+            src={starLogoImg}
+            alt=""
+            className="entry-logo-img"
+          />
+          <span className="entry-logo-text">CLICK HERE</span>
         </div>
       </div>
     </div>
