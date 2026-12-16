@@ -753,14 +753,15 @@ div[style*="backgroundImage"] {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 2px;
   text-align: center;
   pointer-events: none;
 }
 
 .entry-logo-img {
-  width: 90px;
-  height: 90px;
+  width: auto;
+  height: 138px;
+  max-width: none;
   object-fit: contain;
   display: block;
   filter:
@@ -801,8 +802,9 @@ div[style*="backgroundImage"] {
   }
 
   .entry-logo-badge--touch .entry-logo-img {
-    width: 82px;
-    height: 82px;
+    width: auto;
+    height: 120px;
+    max-width: none;
     animation: entryLogoFloat 2.6s ease-in-out infinite;
   }
 }
