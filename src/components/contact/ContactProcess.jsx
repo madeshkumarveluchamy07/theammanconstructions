@@ -8,7 +8,7 @@ const steps = [
     title: 'ENQUIRY',
     subtitle: 'SUBMIT YOUR REQUIREMENT',
     description:
-      'Fill the enquiry form above or reach us directly on WhatsApp with your plot details, location pin, or basic ideas.',
+      'Fill the enquiry form above or message us on WhatsApp with your plot location, size, and your basic building plans.',
   },
   {
     number: '02',
@@ -16,7 +16,7 @@ const steps = [
     title: 'CALL WITHIN 24 HOURS',
     subtitle: 'ENGINEER CALLBACK',
     description:
-      'Our principal civil engineer calls you to discuss hill gradient, municipal bylaws (HACA rules), and aesthetic preferences.',
+      'Our senior engineer calls you to talk through your site slope, local approvals (HACA), and design preferences.',
   },
   {
     number: '03',
@@ -24,7 +24,7 @@ const steps = [
     title: 'SITE VISIT',
     subtitle: 'DETAILED ESTIMATE',
     description:
-      'We physically survey your mountain site, evaluate soil density and retaining wall needs, and hand over a line-by-line itemized quote.',
+      'We visit your site, check the soil and retaining wall needs, and give you a clear, itemised estimate in writing.',
   },
 ];
 
@@ -71,7 +71,7 @@ export default function ContactProcess() {
               className="section-description mx-auto text-center"
               style={{ maxWidth: '620px' }}
             >
-              From your first message to boots on your mountain site, we respect your timeline and ensure complete transparency.
+              From your first enquiry to the start of construction on site, we keep every step clear and honest.
             </p>
           </div>
 

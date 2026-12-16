@@ -6,28 +6,28 @@ const phases = [
     tag: 'PHASE 01 • ~2–3 WEEKS',
     title: 'PLANNING &\nCONTOUR SURVEY',
     description:
-      'Topographic LiDAR mapping, subterranean load testing, natural hill aquifer identification, and rainfall drainage simulations.',
+      'Site visit, contour survey, soil testing, and drainage study before any design work begins.',
   },
   {
     number: '02',
     tag: 'PHASE 02 • ~4–8 WEEKS',
     title: 'DESIGN & SANCTIONS',
     description:
-      'Vastu-aligned architectural layouts, solar exposure optimization, and end-to-end Hill Area Conservation Authority (HACA) clearance.',
+      'Vastu-friendly plans, sunlight and ventilation planning, and help with all municipal and HACA approvals.',
   },
   {
     number: '03',
     tag: 'PHASE 03 • ~9–15 MONTHS',
     title: 'HEAVY\nCONSTRUCTION',
     description:
-      'Basalt foundation trenching, anti-monsoon retaining beams, structural framing, thermal envelopes, and stone masonry coursing.',
+      'Foundations, retaining walls, structural framing, stone masonry, roofing, and weatherproof finishing by local teams.',
   },
   {
     number: '04',
     tag: 'PHASE 04 • ~2–4 WEEKS',
     title: 'HANDOVER &\nWARRANTY',
     description:
-      '300-point quality audit, electrical load testing, municipal completion certificates, and issuing a year of defect liability period.',
+      'Final 300-point quality inspection, electrical and plumbing checks, completion documents, and a year of defect liability period after handover.',
   },
 ];
 
@@ -62,7 +62,7 @@ export default function ServicesApproach() {
           </h2>
 
           <p className="section-description mx-auto text-center" style={{ maxWidth: '620px' }}>
-            Hillside construction demands zero margin of error. Every milestone is calibrated to Kodai&apos;s geological and meteorological realities.
+            Hillside construction needs careful planning. Each stage is guided by Kodaikanal&apos;s local soil, slope and weather conditions.
           </p>
         </div>
 

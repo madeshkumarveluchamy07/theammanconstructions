@@ -1,10 +1,41 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, MapPin, Maximize2, Mountain, Clock, CheckCircle2, ArrowRight } from 'lucide-react';
 
 /**
  * Clean architectural case study modal launched from Spotlight or Portfolio Grid cards.
  */
 export default function ProjectDetailModal({ project, onClose, onBookSimilar }) {
+  useEffect(() => {
+    if (!project) return undefined;
+
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevHtmlOverscroll = html.style.overscrollBehavior;
+    const prevBodyOverscroll = body.style.overscrollBehavior;
+
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    html.style.overscrollBehavior = 'none';
+    body.style.overscrollBehavior = 'none';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && onClose) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      html.style.overscrollBehavior = prevHtmlOverscroll;
+      body.style.overscrollBehavior = prevBodyOverscroll;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (
@@ -15,7 +46,8 @@ export default function ProjectDetailModal({ project, onClose, onBookSimilar }) 
         backdropFilter: 'blur(8px)',
         zIndex: 2050,
         animation: 'fadeIn 0.2s ease-in-out',
-        overflowY: 'auto',
+        overflow: 'hidden',
+        overscrollBehavior: 'contain',
       }}
       onClick={onClose}
     >
@@ -24,8 +56,9 @@ export default function ProjectDetailModal({ project, onClose, onBookSimilar }) 
         style={{
           maxWidth: '860px',
           borderRadius: '10px',
-          maxHeight: '92vh',
+          maxHeight: '92dvh',
           overflowY: 'auto',
+          overscrollBehavior: 'contain',
           boxShadow: '0 24px 60px rgba(0, 0, 0, 0.28)',
         }}
         onClick={(e) => e.stopPropagation()}

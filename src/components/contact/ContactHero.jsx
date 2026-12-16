@@ -70,7 +70,7 @@ export default function ContactHero() {
                 textShadow: '0 1px 10px rgba(0, 0, 0, 0.45)',
               }}
             >
-              Have an architectural vision or require a certified topographical survey of your mountain property? Connect with our master builders and hill engineers rooted in Kodaikanal since 1989
+              Planning a residence, villa or commercial building in Kodaikanal? Talk to our experienced local contractors and hill engineers for a site inspection and a clear, detailed estimate
             </p>
           </div>
         </div>

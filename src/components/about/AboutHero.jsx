@@ -8,6 +8,7 @@ export default function AboutHero() {
   return (
     <section
       id="about-hero"
+      aria-label="The Amman Constructions office with company signboard in Kodaikanal"
       className="about-hero-full position-relative text-white d-flex flex-column justify-content-between"
       style={{
         backgroundImage: `linear-gradient(90deg, rgba(14, 18, 23, 0.72) 0%, rgba(14, 18, 23, 0.42) 48%, rgba(14, 18, 23, 0.14) 100%), url('/assets/about%20hero%20page.webp')`,
@@ -37,7 +38,7 @@ export default function AboutHero() {
                   textTransform: "uppercase",
                 }}
               >
-                BUILT ON A TRUST ROOTED IN KODAI
+                OUR STORY, OUR PEOPLE
               </span>
             </div>
 
@@ -53,9 +54,9 @@ export default function AboutHero() {
                 color: "#FFFFFF",
               }}
             >
-              SPACES FOR <br />
+              MEET YOUR BUILDERS <br />
               <span style={{ color: "var(--color-primary-orange)" }}>
-                BETTER TOMMOROW
+                IN KODAIKANAL
               </span>
             </h1>
 
@@ -71,9 +72,9 @@ export default function AboutHero() {
                 textShadow: "0 1px 8px rgba(0, 0, 0, 0.35)",
               }}
             >
-              The Amman Constructions builds enduring spaces with integrity,
-              craftsmanship and an uncompromised commitment to a better
-              tomorrow.
+              Hill construction is learnt on site, season after season. Since
+              1989, that experience has guided how The Amman Constructions
+              plans, builds and looks after every detail.
             </p>
           </div>
         </div>

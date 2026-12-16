@@ -1,34 +1,34 @@
-import React, { useEffect, useRef } from 'react';
-import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useEffect, useRef } from "react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 
 const reviews = [
   {
     id: 1,
-    name: 'Ramesh Kumar',
-    location: 'Kodaikanal, TN',
-    avatar: '/assets/reviewer-avatar.webp',
-    text: 'Amman Constructions delivered excellent quality with great attention to detail. The entire process was smooth, and the final result exceeded our expectations. Their team was professional, punctual, and highly skilled in every aspect of construction.',
+    name: "Ramesh Kumar",
+    location: "Kodaikanal, TN",
+    avatar: "/assets/reviewer-avatar.webp",
+    text: "Amman Constructions delivered excellent quality with great attention to detail. The entire process was smooth, and the final result exceeded our expectations. Their team was professional, punctual, and highly skilled in every aspect of construction.",
   },
   {
     id: 2,
-    name: 'Priya Sundaram',
-    location: 'Kodaikanal, TN',
-    avatar: '/assets/reviewer-avatar.webp',
-    text: 'We trusted Amman Constructions to build our dream hill villa, and they delivered beyond imagination. The craftsmanship, material quality, and attention to Vastu principles were exceptional. Highly recommend them to anyone in Kodaikanal.',
+    name: "Priya Sundaram",
+    location: "Kodaikanal, TN",
+    avatar: "/assets/reviewer-avatar.webp",
+    text: "We trusted Amman Constructions to build our dream hill villa, and they delivered beyond imagination. The craftsmanship, material quality, and attention to Vastu principles were exceptional. Highly recommend them to anyone in Kodaikanal.",
   },
   {
     id: 3,
-    name: 'Arun Balaguru',
-    location: 'Coimbatore, TN',
-    avatar: '/assets/reviewer-avatar.webp',
-    text: 'The team at Amman Constructions demonstrated unparalleled integrity throughout our project. Every milestone was met on time, and the communication was transparent from start to finish. A truly trustworthy construction partner.',
+    name: "Arun Balaguru",
+    location: "Coimbatore, TN",
+    avatar: "/assets/reviewer-avatar.webp",
+    text: "The team at Amman Constructions demonstrated unparalleled integrity throughout our project. Every milestone was met on time, and the communication was transparent from start to finish. A truly trustworthy construction partner.",
   },
   {
     id: 4,
-    name: 'Meera Krishnan',
-    location: 'Chennai, TN',
-    avatar: '/assets/reviewer-avatar.webp',
-    text: 'Our holiday home in Kodaikanal was beautifully crafted by Amman Constructions. The sustainable design principles they follow blend perfectly with the natural surroundings. 37 years of expertise really shows in every detail of the finished space.',
+    name: "Meera Krishnan",
+    location: "Chennai, TN",
+    avatar: "/assets/reviewer-avatar.webp",
+    text: "Our holiday home in Kodaikanal was beautifully crafted by Amman Constructions. The sustainable design principles they follow blend perfectly with the natural surroundings. 37 years of expertise really shows in every detail of the finished space.",
   },
 ];
 
@@ -112,8 +112,10 @@ export default function Testimonials() {
   const nudgeByCard = (direction) => {
     const track = trackRef.current;
     const firstCard = track?.firstElementChild;
-    const stepSize = firstCard ? firstCard.getBoundingClientRect().width + 24 : 360;
-    targetNudgeRef.current += direction === 'next' ? -stepSize : stepSize;
+    const stepSize = firstCard
+      ? firstCard.getBoundingClientRect().width + 24
+      : 360;
+    targetNudgeRef.current += direction === "next" ? -stepSize : stepSize;
   };
 
   const handleCardEnter = () => {
@@ -128,7 +130,7 @@ export default function Testimonials() {
     <section
       id="reviews"
       className="section-py"
-      style={{ backgroundColor: 'var(--color-bg-sand)', overflow: 'hidden' }}
+      style={{ backgroundColor: "var(--color-bg-sand)", overflow: "hidden" }}
     >
       <div className="container-custom">
         {/* Centered Header */}
@@ -139,9 +141,9 @@ export default function Testimonials() {
           </h2>
           <p
             className="section-description mx-auto text-center"
-            style={{ maxWidth: '660px' }}
+            style={{ maxWidth: "660px" }}
           >
-            Trusted by homeowners and developers across Kodaikanal for over 37 years of exceptional craftsmanship.
+            Feedback from our construction clients.
           </p>
         </div>
       </div>
@@ -150,7 +152,10 @@ export default function Testimonials() {
       <div className="testimonials-marquee-viewport">
         <div ref={trackRef} className="testimonials-marquee-track">
           {marqueeReviews.map((item, idx) => (
-            <div key={`${item.id}-${idx}`} className="testimonials-marquee-item">
+            <div
+              key={`${item.id}-${idx}`}
+              className="testimonials-marquee-item"
+            >
               <div
                 className="review-card text-center text-lg-start"
                 onMouseEnter={handleCardEnter}
@@ -158,28 +163,28 @@ export default function Testimonials() {
                 onTouchStart={handleCardEnter}
                 onTouchEnd={handleCardLeave}
                 style={{
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '12px',
-                  boxShadow: '0 8px 24px rgba(20, 24, 31, 0.06)',
-                  border: '1px solid rgba(20, 24, 31, 0.05)',
-                  padding: 'clamp(22px, 2.8vw, 28px)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  height: '100%',
-                  minHeight: '268px',
-                  transition: 'transform 0.28s ease, box-shadow 0.28s ease',
+                  backgroundColor: "#FFFFFF",
+                  borderRadius: "12px",
+                  boxShadow: "0 8px 24px rgba(20, 24, 31, 0.06)",
+                  border: "1px solid rgba(20, 24, 31, 0.05)",
+                  padding: "clamp(22px, 2.8vw, 28px)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  height: "100%",
+                  minHeight: "268px",
+                  transition: "transform 0.28s ease, box-shadow 0.28s ease",
                 }}
               >
                 <div>
                   <StarRating />
                   <p
                     style={{
-                      fontFamily: 'var(--font-body)',
-                      fontSize: '14.5px',
+                      fontFamily: "var(--font-body)",
+                      fontSize: "14.5px",
                       lineHeight: 1.72,
-                      color: '#4B5563',
-                      marginBottom: '20px',
+                      color: "#4B5563",
+                      marginBottom: "20px",
                     }}
                   >
                     {item.text}
@@ -188,31 +193,35 @@ export default function Testimonials() {
 
                 <div
                   className="d-flex flex-column flex-lg-row align-items-center justify-content-center justify-content-lg-start gap-2 gap-lg-3 pt-3"
-                  style={{ borderTop: '1px solid rgba(0, 0, 0, 0.06)' }}
+                  style={{ borderTop: "1px solid rgba(0, 0, 0, 0.06)" }}
                 >
                   <div
                     style={{
-                      width: '46px',
-                      height: '46px',
-                      borderRadius: '50%',
-                      overflow: 'hidden',
+                      width: "46px",
+                      height: "46px",
+                      borderRadius: "50%",
+                      overflow: "hidden",
                       flexShrink: 0,
-                      border: '1.5px solid #FC3F04',
+                      border: "1.5px solid #FC3F04",
                     }}
                   >
                     <img
                       src={item.avatar}
                       alt={item.name}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                      }}
                     />
                   </div>
                   <div>
                     <h4
                       style={{
-                        fontFamily: 'var(--font-body)',
-                        fontSize: '15px',
+                        fontFamily: "var(--font-body)",
+                        fontSize: "15px",
                         fontWeight: 700,
-                        color: '#14181F',
+                        color: "#14181F",
                         margin: 0,
                       }}
                     >
@@ -220,9 +229,9 @@ export default function Testimonials() {
                     </h4>
                     <span
                       style={{
-                        fontFamily: 'var(--font-body)',
-                        fontSize: '13px',
-                        color: '#6B7280',
+                        fontFamily: "var(--font-body)",
+                        fontSize: "13px",
+                        color: "#6B7280",
                       }}
                     >
                       {item.location}
@@ -240,7 +249,7 @@ export default function Testimonials() {
         <div className="d-flex align-items-center justify-content-center gap-3 mt-4">
           <button
             type="button"
-            onClick={() => nudgeByCard('prev')}
+            onClick={() => nudgeByCard("prev")}
             aria-label="Scroll reviews left"
             className="testimonials-nav-btn"
           >
@@ -249,7 +258,7 @@ export default function Testimonials() {
 
           <button
             type="button"
-            onClick={() => nudgeByCard('next')}
+            onClick={() => nudgeByCard("next")}
             aria-label="Scroll reviews right"
             className="testimonials-nav-btn"
           >

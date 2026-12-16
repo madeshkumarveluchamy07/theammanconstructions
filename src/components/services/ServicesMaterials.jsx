@@ -15,49 +15,49 @@ const standards = [
     icon: ShieldCheck,
     title: 'DURABILITY &\nPERFORMANCE',
     description:
-      'Prioritising structural integrity, mountain weather resistance, and long-term performance engineered to endure relentless monsoons and frost cycles.',
+      'Buildings designed for structural strength, mountain weather resistance, and long-term performance through heavy monsoons and cold winters.',
   },
   {
     id: 2,
     icon: PackageCheck,
     title: 'MATERIAL SELECTION &\nSOURCING',
     description:
-      'Carefully selected, strength-verified cement, reinforcement steel, granite aggregates, and timber suited strictly to project terrain requirements.',
+      'Quality cement, steel, granite, and seasoned timber chosen carefully for each site, all tested before use.',
   },
   {
     id: 3,
     icon: ClipboardCheck,
     title: 'QUALITY\nASSURANCE',
     description:
-      'Continuous stage-by-stage monitoring of material test standards, mix ratios, and site workmanship throughout every phase of project execution.',
+      'Regular checks at every stage of material quality, concrete mix ratios, and site workmanship, from foundation to finishing.',
   },
   {
     id: 4,
     icon: Hammer,
     title: 'QUALITY\nCRAFTSMANSHIP',
     description:
-      'Skilled masonry and precision carpentry delivered with unwavering attention to structural alignment, tight joinery tolerances, and enduring finish.',
+      'Skilled masons and carpenters working with careful attention to straight walls, neat joinery, and a clean, lasting finish.',
   },
   {
     id: 5,
     icon: Landmark,
     title: 'TRADITIONAL BUILDING\nTECHNIQUES',
     description:
-      'Incorporating hand-dressed Palani granite stone masonry, seasoned timber framing, lime mortars, and time-proven regional construction methods.',
+      'Using local granite stone masonry, seasoned timber framing, lime mortar, and proven traditional hill building methods.',
   },
   {
     id: 6,
     icon: Cpu,
     title: 'MODERN CONSTRUCTION\nTECHNOLOGY',
     description:
-      'Integrating contemporary waterproofing systems, thermally broken glazing, reinforced anchoring, and precision structural engineering practices.',
+      'Modern waterproofing systems, insulated glazing, reinforced concrete framing, and structural engineering for hillside buildings.',
   },
   {
     id: 7,
     icon: PaintRoller,
     title: 'FINISHING &\nDETAILING',
     description:
-      'Maintaining exacting architectural standards across stone and wood flooring, bespoke joinery, moisture-shield plastering, painting, and fixtures.',
+      'Finishing across stone and wood flooring, custom joinery, damp-resistant plastering, painting, and fixtures for hill living.',
   },
 ];
 
@@ -92,7 +92,7 @@ export default function ServicesMaterials() {
           </h2>
 
           <p className="section-description mx-auto text-center" style={{ maxWidth: '680px' }}>
-            Standard lowland construction practices degrade swiftly under Kodaikanal&apos;s high dampness and seasonal freezing temperatures. Here is how we engineer permanence:
+            Ordinary plains construction methods weaken quickly in Kodaikanal&apos;s damp, cold, rainy climate. Here is how we build for long-lasting strength:
           </p>
         </div>
 

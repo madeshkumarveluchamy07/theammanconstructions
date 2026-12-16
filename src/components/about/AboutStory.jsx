@@ -30,7 +30,7 @@ export default function AboutStory({ onViewMore }) {
             >
               <img
                 src="/assets/about-legacy.webp"
-                alt="Our story across the hills of Kodaikanal"
+                alt="Misty Mountain homes in Naidupuram, Kodaikanal"
                 className="img-fluid w-100 d-block"
                 style={{
                   aspectRatio: '16 / 11',
@@ -47,8 +47,8 @@ export default function AboutStory({ onViewMore }) {
           <div className="col-12 col-lg-6 mobile-center-content text-center text-lg-start">
             <div className="ps-lg-4">
               <h2 className="section-title mb-4">
-                CRAFTING A LEGACY<br />
-                <span className="text-orange">WITH A SUSTAINABLE VISION</span>
+                BUILDING KODAIKANAL<br />
+                <span className="text-orange">SINCE 1989</span>
               </h2>
 
               <p
@@ -59,7 +59,7 @@ export default function AboutStory({ onViewMore }) {
                   lineHeight: 1.75,
                 }}
               >
-                The Amman Constructions builds enduring spaces with integrity, craftsmanship and an uncompromised commitment to a better tomorrow. The Amman Constructions builds enduring spaces with integrity, craftsmanship and an uncompromised commitment to a better tomorrow. The Amman Constructions builds enduring spaces with integrity, craftsmanship and an uncompromised commitment to a better tomorrow.
+                The Amman Constructions was established in 1989 to build strong foundations for tomorrow. Over the years we have built private homes across Kodaikanal and the 85-unit Misty Mountain development in Naidupuram. We have also built blocks for Mother Teresa Women's University and a guest house for the Indian Institute of Astrophysics. Our public works include entrance archways, a view deck at Coakers Walk and a steel bridge at Thandigudi.
               </p>
 
               <div className="btn-wrapper d-flex justify-content-center justify-content-lg-start">
@@ -72,10 +72,9 @@ export default function AboutStory({ onViewMore }) {
                     borderRadius: '4px',
                     fontSize: '15px',
                     letterSpacing: '0.02em',
-                    textTransform: 'lowercase',
                   }}
                 >
-                  view more
+                  View Our Projects
                 </button>
               </div>
             </div>

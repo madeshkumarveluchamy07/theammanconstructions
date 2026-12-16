@@ -69,7 +69,7 @@ export default function ServicesHero() {
                 textShadow: '0 1px 10px rgba(0, 0, 0, 0.45)',
               }}
             >
-              Over 37 years of specialized hillside architectural expertise in Kodaikanal. From private mountain villas and boutique estates to heavy civil infrastructure, engineered in harmony with delicate Nilgiri and Palani terrain.
+              Over 37 years of trustworthy hillside construction experience in Kodaikanal. From private mountain villas and boutique estates to heavy civil infrastructure, engineered with pride for the steep, mist-covered Palani Hills.
             </p>
           </div>
         </div>

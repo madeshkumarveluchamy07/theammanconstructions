@@ -8,7 +8,7 @@ const pillars = [
     tag: '01 / MASONRY & CRAFT',
     title: 'BESPOKE HILLSIDE\nCONSTRUCTION',
     description:
-      'Hand-chiseled Palani blue-grey granite masonry, lime-stabilized mortars, seasoned Nilgiri cedar, and treated teak engineered specifically for enduring hillside homes.',
+      'Skilled stonemasons combine locally sourced granite, well-seasoned timber and durable finishing, creating strong hillside residences that withstand mountain rainfall.',
   },
   {
     id: 2,
@@ -16,7 +16,7 @@ const pillars = [
     tag: '02 / APPROVALS & TRUST',
     title: 'TURNKEY PRECISION &\nTRUST',
     description:
-      'Complete liaison with Kodaikanal Municipality, Hill Area Conservation Authority (HACA), and statutory clearances alongside milestone-driven billing transparency.',
+      'Comprehensive guidance through Kodaikanal Municipality, Hill Area Conservation Authority (HACA), and construction approvals, with transparent stage-wise billing.',
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ const pillars = [
     tag: '03 / SITE ENGINEERING',
     title: 'LOCAL GEOLOGY &\nVASTU',
     description:
-      'Contour-adaptive stepped-strip foundations anchored securely into bedrock, paired with classical directional Vastu for natural daylight and positive spatial energy.',
+      'Site-matched foundations follow natural contours and soil conditions, while thoughtful Vastu planning welcomes sunlight, refreshing ventilation and peaceful living.',
   },
   {
     id: 4,
@@ -32,7 +32,7 @@ const pillars = [
     tag: '04 / SUSTAINABILITY',
     title: 'SUSTAINABLE\nCONSTRUCTION',
     description:
-      'Low-impact balanced slope excavation, rainwater harvesting systems, thermal envelope insulation, and responsibly sourced materials built in harmony with the Palani hills.',
+      'Careful excavation protects natural slopes, while rainwater harvesting, insulation and responsibly sourced materials keep homes comfortably aligned with the Palani hills.',
   },
 ];
 

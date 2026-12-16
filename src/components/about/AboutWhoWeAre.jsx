@@ -19,8 +19,8 @@ export default function AboutWhoWeAre({ onViewMore }) {
               <span className="section-tag with-line">Who we are</span>
 
               <h2 className="section-title mb-4">
-                CRAFTING A LEGACY<br />
-                <span className="text-orange">WITH A SUSTAINABLE VISION</span>
+                LOCAL HANDS,<br />
+                <span className="text-orange">HILL KNOW-HOW</span>
               </h2>
 
               <p
@@ -31,7 +31,7 @@ export default function AboutWhoWeAre({ onViewMore }) {
                   lineHeight: 1.75,
                 }}
               >
-                The Amman Constructions builds enduring spaces with integrity, craftsmanship and an uncompromised commitment to a better tomorrow. The Amman Constructions builds enduring spaces with integrity, craftsmanship and an uncompromised commitment to a better tomorrow. The Amman Constructions builds enduring spaces with integrity, craftsmanship and an uncompromised commitment to a better tomorrow.
+                We are contractors, engineers and architects working from our office on Observatory Road, Kodaikanal. Being close to our sites helps us understand narrow access roads, sloping plots, mist and heavy rain before they become problems. You deal with a local team that can visit your land, listen to your plans and explain each step in simple terms.
               </p>
 
               <div className="btn-wrapper d-flex justify-content-center justify-content-lg-start">
@@ -44,10 +44,9 @@ export default function AboutWhoWeAre({ onViewMore }) {
                     borderRadius: '4px',
                     fontSize: '15px',
                     letterSpacing: '0.02em',
-                    textTransform: 'lowercase',
                   }}
                 >
-                  view more
+                  View Our Services
                 </button>
               </div>
             </div>
@@ -67,7 +66,7 @@ export default function AboutWhoWeAre({ onViewMore }) {
               >
                 <img
                   src="/assets/about-legacy.webp"
-                  alt="Hillside residential architecture in Kodaikanal"
+                  alt="Misty Mountain homes in Naidupuram, Kodaikanal"
                   className="w-100 h-100 object-fit-cover d-block"
                 />
               </div>

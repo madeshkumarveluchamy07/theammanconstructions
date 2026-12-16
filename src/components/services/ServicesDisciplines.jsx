@@ -16,49 +16,49 @@ const disciplines = [
     icon: Home,
     title: "RESIDENTIAL",
     description:
-      "Hillside villas, wooden chalets, holiday estates, and secluded cliffside sanctuaries designed for generational endurance.",
+      "House construction in Kodaikanal, from hillside villas and holiday cottages to lasting family homes.",
   },
   {
     id: "division-02",
     icon: Building2,
     title: "COMMERCIAL",
     description:
-      "High-altitude resort properties, panoramic restaurants, viewpoint retail galleries, and luxury commercial destinations.",
+      "Commercial buildings in Kodaikanal, including shops, restaurants, offices and visitor-focused retail spaces.",
   },
   {
     id: "division-03",
     icon: Landmark,
     title: "INSTITUTIONS",
     description:
-      "Boarding school campuses, mountain community libraries, civic auditoriums, and climatic research centers.",
+      "Institutional buildings in Kodaikanal, including school campuses, hostels, libraries and public halls.",
   },
   {
     id: "division-04",
     icon: Handshake,
     title: "REAL ESTATE &\nDEVELOPMENT",
     description:
-      "Strategic hillside land development, contoured residential layouts, villa communities, and end-to-end statutory clearances.",
+      "Real estate development in Kodaikanal, with planned layouts, villa communities and approval support.",
   },
   {
     id: "division-05",
     icon: Trees,
     title: "HOSPITALITY",
     description:
-      "High-end forest glamping pavilions, boutique nature retreats, alpine recreation facilities, and guest cottages.",
+      "Resort and hospitality projects in Kodaikanal: guest cottages, nature retreats and recreation spaces.",
   },
   {
     id: "division-06",
     icon: Briefcase,
     title: "RENOVATION &\nREMODELING",
     description:
-      "Preservation of heritage British-colonial bungalows, structural earthquake retrofitting, and vapor-barrier winterproofing.",
+      "Renovation and remodelling of homes in Kodaikanal: repairs, waterproofing and strengthening.",
   },
   {
     id: "division-07",
     icon: Layers,
     title: "INFRASTRUCTURE\nDEVELOPMENT",
     description:
-      "Heavy contour stone retaining walls, stepped hillside roads, torrential stormwater conduits, and deep slope micro-piling.",
+      "Infrastructure development in Kodaikanal, including retaining walls, access roads, drainage works, slope protection and levelling.",
   },
 ];
 
@@ -100,8 +100,8 @@ export default function ServicesDisciplines({ onExploreDivision }) {
             className="section-description mx-auto text-center"
             style={{ maxWidth: "640px" }}
           >
-            Engineered explicitly for Kodaikanal&apos;s high slope gradients,
-            seasonal cloudbursts, and sensitive ecological contour belts.
+            Construction services built for Kodaikanal&apos;s steep slopes,
+            heavy seasonal rains, and delicate hillside environments.
           </p>
         </div>
 

@@ -942,3 +942,221 @@ div[style*="backgroundImage"] {
 .faq-answer-collapse.is-open .faq-answer-body {
   transform: translateY(0);
 }
+
+/* ═══════════════════════════════════════════════
+   Home Page "How We Approach" Animated Flowchart
+   ═══════════════════════════════════════════════ */
+
+.how-flow-track-wrap {
+  padding-top: 8px;
+}
+
+.how-flow-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 124px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.how-flow-wave-base {
+  fill: none;
+  stroke: rgba(252, 63, 4, 0.24);
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+}
+
+.how-flow-wave-fill {
+  fill: none;
+  stroke: #FC3F04;
+  stroke-width: 3.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 6px rgba(252, 63, 4, 0.35));
+}
+
+.how-flow-wave-fill.is-filled {
+  animation: howWaveDraw 1.45s cubic-bezier(0.32, 0.82, 0.35, 1) forwards;
+}
+
+.how-flow-wave-1.is-filled {
+  animation-delay: 0.25s;
+}
+
+.how-flow-wave-2.is-filled {
+  animation-delay: 1.75s;
+}
+
+.how-flow-wave-3.is-filled {
+  animation-delay: 3.25s;
+}
+
+@keyframes howWaveDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.how-flow-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 28px);
+}
+
+.how-flow-node-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.how-flow-circle {
+  position: relative;
+  z-index: 3;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFBF7;
+  border: 3px solid rgba(252, 63, 4, 0.32);
+  color: rgba(252, 63, 4, 0.55);
+  box-shadow: 0 8px 24px rgba(20, 24, 31, 0.08);
+  transform: scale(0.94);
+  transition:
+    border-color 0.45s ease,
+    color 0.45s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+}
+
+.how-flow-col.is-lit .how-flow-circle,
+.how-flow-mobile-card.is-lit .how-flow-circle {
+  border-color: #FC3F04;
+  color: #FC3F04;
+  transform: scale(1);
+  box-shadow: 0 12px 30px rgba(252, 63, 4, 0.24);
+}
+
+.how-flow-copy {
+  padding: 0 6px;
+}
+
+.how-flow-title {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  color: #14181F;
+  margin-bottom: 8px;
+}
+
+.how-flow-desc {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #2D3748;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+/* Mobile / Tablet Vertical Animated Flowchart (< 992px) */
+.how-flow-mobile-card {
+  background-color: rgba(255, 252, 248, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(252, 63, 4, 0.16);
+  border-radius: 14px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 24px rgba(20, 24, 31, 0.06);
+  opacity: 0.72;
+  transform: translateY(10px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.how-flow-mobile-card.is-lit {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: rgba(252, 63, 4, 0.45);
+  box-shadow: 0 12px 30px rgba(20, 24, 31, 0.1);
+}
+
+.how-flow-circle--sm {
+  width: 82px;
+  height: 82px;
+}
+
+.how-flow-step-pill {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #FC3F04;
+  background-color: rgba(252, 63, 4, 0.1);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.how-flow-v-connector {
+  position: relative;
+  width: 24px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-flow-v-base {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(252, 63, 4, 0.3) 0 5px,
+    transparent 5px 10px
+  );
+}
+
+.how-flow-v-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+  background-color: #FC3F04;
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 1.25s cubic-bezier(0.32, 0.82, 0.35, 1);
+  box-shadow: 0 0 8px rgba(252, 63, 4, 0.45);
+}
+
+.how-flow-v-fill.is-filled {
+  transform: scaleY(1);
+}
+
+.how-flow-v-dot {
+  position: relative;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #FFF9F2;
+  border: 2px solid rgba(252, 63, 4, 0.35);
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.how-flow-v-dot.is-lit {
+  background-color: #FC3F04;
+  border-color: #FC3F04;
+  transform: scale(1.15);
+}

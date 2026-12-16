@@ -6,31 +6,31 @@ const faqs = [
     id: 1,
     question: 'Do you handle complete turnkey construction from design to key handover?',
     answer:
-      'Yes. We deliver end-to-end turnkey construction covering topographic LiDAR site surveys, architectural and Vastu-compliant planning, HACA and municipal sanctions, structural civil engineering, handcrafted Palani granite masonry, timber joinery, and final interior finishes.',
+      'Yes. We can manage planning, design, construction and handover as one project.',
   },
   {
     id: 2,
     question: 'How do you ensure structural stability on steep Kodaikanal hillside plots?',
     answer:
-      'Before any excavation begins, our civil engineers conduct soil bearing and slope gradient analysis. Every structure is anchored with stepped bedrock strip footings or micropiles, backed by dry-packed and reinforced stone retaining walls and sub-surface French storm drainage.',
+      'We study the slope and soil before design. Foundations, retaining walls and drainage are then planned for that site.',
   },
   {
     id: 3,
     question: 'Do you assist with Kodaikanal Municipality and HACA building approvals?',
     answer:
-      'Yes. Our regulatory liaison team manages the complete statutory sanction workflow—including Kodaikanal Municipality permits, Hill Area Conservation Authority (HACA) clearances, contour planning documentation, and environmental compliance approvals.',
+      'Yes, we help with the drawings and application process. Approval is decided by the authorities.',
   },
   {
     id: 4,
     question: 'How do you protect hillside homes against monsoon dampness and mountain cold?',
     answer:
-      'We build with locally chiseled Palani granite masonry, crystalline waterproofing admixtures, breathable hydraulic mortars, double-glazed thermal windows, and kiln-seasoned timber engineered to resist heavy fog, monsoons, and winter frost.',
+      'We plan waterproofing, roof slopes, site drainage and insulation to suit each home.',
   },
   {
     id: 5,
     question: 'What is the typical construction timeline and structural warranty?',
     answer:
-      'Independent mountain homes and boutique estates typically take 10 to 16 months depending on terrain access, built-up area, and monsoon windows. Every handover includes a 300-point quality inspection and a 10-year structural and waterproofing warranty.',
+      'The timeline depends on the size, site and approvals. Independent homes typically take 10 to 16 months, backed by a 10-year structural and waterproofing warranty.',
   },
 ];
 

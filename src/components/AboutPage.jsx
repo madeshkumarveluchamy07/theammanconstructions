@@ -12,7 +12,7 @@ import PreFooterNewsletter from './PreFooterNewsletter';
  * Full About Page composition matching the attached design document while reusing
  * the shared Navbar, PreFooterNewsletter, Footer, and BookingModal shell.
  */
-export default function AboutPage({ onBookCall }) {
+export default function AboutPage({ onBookCall, onNavigate }) {
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
     if (el) {
@@ -23,9 +23,19 @@ export default function AboutPage({ onBookCall }) {
   return (
     <>
       <AboutHero />
-      <AboutWhoWeAre onViewMore={() => scrollToSection('our-story')} />
+      <AboutWhoWeAre
+        onViewMore={() =>
+          onNavigate ? onNavigate('services') : scrollToSection('our-story')
+        }
+      />
       <AboutStats />
-      <AboutStory onViewMore={() => onBookCall('Our Story Consultation')} />
+      <AboutStory
+        onViewMore={() =>
+          onNavigate
+            ? onNavigate('projects')
+            : onBookCall('Our Story Consultation')
+        }
+      />
       <AboutPillars />
       <AboutTeam />
       <AboutFaq />

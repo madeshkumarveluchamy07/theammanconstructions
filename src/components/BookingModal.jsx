@@ -15,6 +15,37 @@ export default function BookingModal({ isOpen, onClose, defaultService = 'Reside
     setFormData((prev) => ({ ...prev, service: defaultService }));
   }, [defaultService]);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevHtmlOverscroll = html.style.overscrollBehavior;
+    const prevBodyOverscroll = body.style.overscrollBehavior;
+
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    html.style.overscrollBehavior = 'none';
+    body.style.overscrollBehavior = 'none';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && onClose) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      html.style.overscrollBehavior = prevHtmlOverscroll;
+      body.style.overscrollBehavior = prevBodyOverscroll;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleSubmit = (e) => {
@@ -34,6 +65,8 @@ export default function BookingModal({ isOpen, onClose, defaultService = 'Reside
         backdropFilter: 'blur(8px)',
         zIndex: 2000,
         animation: 'fadeIn 0.2s ease-in-out',
+        overflow: 'hidden',
+        overscrollBehavior: 'contain',
       }}
       onClick={onClose}
     >
@@ -44,6 +77,7 @@ export default function BookingModal({ isOpen, onClose, defaultService = 'Reside
           borderRadius: '16px',
           maxHeight: '92dvh',
           overflowY: 'auto',
+          overscrollBehavior: 'contain',
         }}
         onClick={(e) => e.stopPropagation()}
       >

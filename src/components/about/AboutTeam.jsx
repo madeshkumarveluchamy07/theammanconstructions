@@ -56,7 +56,7 @@ export default function AboutTeam() {
                 color: '#4B5563',
               }}
             >
-              We curate an exclusive portfolio of residential and commercial spaces. Each property is carefully vetted to guarantee prime locations and lasting value.
+              Our engineers, architects, supervisors and skilled workers plan and build each project in Kodaikanal.
             </p>
           </div>
 
