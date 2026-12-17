@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import navbarLogo from '../assets/amman_construction_logo_transparent.png';
 
 export default function Navbar({ currentPage = 'home', onNavigate, onBookCall }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -35,7 +36,7 @@ export default function Navbar({ currentPage = 'home', onNavigate, onBookCall })
             className="d-inline-flex align-items-center text-decoration-none"
           >
             <img
-              src="/assets/brand-logo.webp"
+              src={navbarLogo}
               alt="The Amman Constructions"
               className="navbar-brand-logo"
               style={{ maxHeight: '46px', maxWidth: 'calc(100vw - 96px)', width: 'auto' }}

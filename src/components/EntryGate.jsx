@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import mountainSunriseImg from '../assets/The Amman Constructions Mountain Sunrise (1).webp';
+import mountainSunriseImg from '../assets/mountain2.png';
 import starLogoImg from '../assets/star_logo_transparent.png';
 
 /**
- * Full-screen welcome entry screen featuring "The Amman Constructions Mountain Sunrise (1)".
+ * Full-screen welcome entry screen featuring mountain2 artwork.
  * Desktop: company star emblem with "CLICK HERE" below it smoothly following the cursor.
  * Touch / Keyboard: company star emblem with "CLICK HERE" centered near the bottom.
  */
