@@ -1141,3 +1141,15 @@ div[style*="backgroundImage"] {
   border-color: #FC3F04;
   transform: scale(1.15);
 }
+
+/* Project Detail Modal Image Slider Arrow Hover */
+.project-slider-nav {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-slider-nav:hover,
+.project-slider-nav:focus-visible {
+  background-color: var(--color-primary-orange) !important;
+  border-color: var(--color-primary-orange) !important;
+  color: #FFFFFF !important;
+}

@@ -1,33 +1,26 @@
-import React from "react";
+import React, { useState } from "react";
+import { projectsList } from "./projects/projectsData";
+import ProjectDetailModal from "./projects/ProjectDetailModal";
 
-const projects = [
-  {
-    id: 1,
-    image: "/assets/project-1.webp",
-    category: "PAMBARPURAM • 4,500 SQ.FT",
-    title:
-      "Modern Hillside Home, Pambarpuram: 4,500 sq.ft residence with a flat terrace roof.",
-    tag: "Modern Hillside Home, Pambarpuram",
-  },
-  {
-    id: 2,
-    image: "/assets/project-2.webp",
-    category: "ATTUVAMPATTY • 4,500 SQ.FT",
-    title:
-      "Stone Residence, Attuvampatty: 4,500 sq.ft stone home with sloped roofs and tall glazing.",
-    tag: "Stone Residence, Attuvampatty",
-  },
-  {
-    id: 3,
-    image: "/assets/project-3.webp",
-    category: "SAMYUKTHA FOUNDATION • 4,500 SQ.FT",
-    title:
-      "Tiled-Roof Stone House, Samyuktha Foundation: 4,500 sq.ft residence with a red tile roof and garden.",
-    tag: "Tiled-Roof Stone House, Samyuktha Foundation",
-  },
+const FEATURED_IDS = [
+  "misty-mountain-kodaikanal",
+  "mother-theresa-womens-university",
+  "rathakrishnan-residence",
 ];
 
+const projects = FEATURED_IDS.map((id) => projectsList.find((p) => p.id === id))
+  .filter(Boolean)
+  .map((project) => ({
+    ...project,
+    category: `${project.location
+      .replace(/,?\s*Kodaikanal$/i, "")
+      .toUpperCase()} • ${project.area.toUpperCase()}`,
+    cardTitle: `${project.title}: ${project.summary}`,
+    tag: project.title,
+  }));
+
 export default function FeaturedProjects({ onSelectProject }) {
+  const [selectedProject, setSelectedProject] = useState(null);
   return (
     <section
       id="projects"
@@ -45,7 +38,7 @@ export default function FeaturedProjects({ onSelectProject }) {
             OUR CONSTRUCTION <span className="text-orange">PROJECTS</span>
           </h2>
           <p className="section-description mx-auto mx-lg-0">
-            A look at some of the homes we have built in Kodaikanal.
+            Explore landmark townships, university campuses, and custom residences we have built in Kodaikanal.
           </p>
         </div>
 
@@ -100,16 +93,14 @@ export default function FeaturedProjects({ onSelectProject }) {
                         color: "var(--color-text-dark)",
                       }}
                     >
-                      {project.title}
+                      {project.cardTitle}
                     </h3>
                   </div>
 
                   <div className="d-flex justify-content-center justify-content-lg-start">
                     <button
                       type="button"
-                      onClick={() =>
-                        onSelectProject && onSelectProject(project)
-                      }
+                      onClick={() => setSelectedProject(project)}
                       className="btn-brand-orange"
                       style={{
                         fontSize: "14px",
@@ -126,6 +117,20 @@ export default function FeaturedProjects({ onSelectProject }) {
           ))}
         </div>
       </div>
+
+      {selectedProject && (
+        <ProjectDetailModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          onBookSimilar={(serviceName) => {
+            const bookedTitle = selectedProject.title;
+            setSelectedProject(null);
+            if (onSelectProject) {
+              onSelectProject({ tag: bookedTitle, serviceType: serviceName });
+            }
+          }}
+        />
+      )}
     </section>
   );
 }

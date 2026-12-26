@@ -1,10 +1,50 @@
-import React, { useEffect } from 'react';
-import { X, MapPin, Maximize2, Mountain, Clock, CheckCircle2, ArrowRight } from 'lucide-react';
+import React, { useEffect, useState, useRef } from 'react';
+import {
+  X,
+  MapPin,
+  Maximize2,
+  Mountain,
+  Clock,
+  CheckCircle2,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 
 /**
  * Clean architectural case study modal launched from Spotlight or Portfolio Grid cards.
  */
 export default function ProjectDetailModal({ project, onClose, onBookSimilar }) {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const touchStartX = useRef(null);
+
+  const slides =
+    project?.images && project.images.length > 0
+      ? project.images
+      : project?.image
+        ? [project.image]
+        : [];
+  const totalSlides = slides.length;
+  const currentIndex = totalSlides > 0 ? activeSlide % totalSlides : 0;
+
+  useEffect(() => {
+    setActiveSlide(0);
+    setIsExpanded(false);
+  }, [project?.id]);
+
+  const handlePrevSlide = (e) => {
+    if (e) e.stopPropagation();
+    if (totalSlides <= 1) return;
+    setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  };
+
+  const handleNextSlide = (e) => {
+    if (e) e.stopPropagation();
+    if (totalSlides <= 1) return;
+    setActiveSlide((prev) => (prev + 1) % totalSlides);
+  };
+
   useEffect(() => {
     if (!project) return undefined;
 
@@ -21,8 +61,16 @@ export default function ProjectDetailModal({ project, onClose, onBookSimilar }) 
     body.style.overscrollBehavior = 'none';
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && onClose) {
-        onClose();
+      if (e.key === 'Escape') {
+        if (isExpanded) {
+          setIsExpanded(false);
+        } else if (onClose) {
+          onClose();
+        }
+      } else if (e.key === 'ArrowLeft' && totalSlides > 1) {
+        setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+      } else if (e.key === 'ArrowRight' && totalSlides > 1) {
+        setActiveSlide((prev) => (prev + 1) % totalSlides);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -34,9 +82,26 @@ export default function ProjectDetailModal({ project, onClose, onBookSimilar }) 
       body.style.overscrollBehavior = prevBodyOverscroll;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, totalSlides, isExpanded]);
 
   if (!project) return null;
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || totalSlides <= 1) return;
+    const diff = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) {
+        setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+      } else {
+        setActiveSlide((prev) => (prev + 1) % totalSlides);
+      }
+    }
+    touchStartX.current = null;
+  };
 
   return (
     <div
@@ -81,13 +146,107 @@ export default function ProjectDetailModal({ project, onClose, onBookSimilar }) 
           <X size={18} />
         </button>
 
-        {/* Top Feature Image */}
-        <div className="position-relative" style={{ height: 'clamp(210px, 32vw, 310px)' }}>
-          <img
-            src={project.image}
-            alt={project.alt}
-            className="w-100 h-100 object-fit-cover d-block"
-          />
+        {/* Top Feature Image Slider */}
+        <div
+          className="position-relative overflow-hidden"
+          style={{
+            height: 'clamp(220px, 34vw, 330px)',
+            backgroundColor: '#14181F',
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Expand Image Button */}
+          {totalSlides > 0 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsExpanded(true);
+              }}
+              aria-label="Expand image to full screen"
+              title="View full image"
+              className="btn position-absolute top-0 start-0 m-3 d-flex align-items-center justify-content-center project-slider-nav"
+              style={{
+                width: '38px',
+                height: '38px',
+                borderRadius: '50%',
+                backgroundColor: 'rgba(20, 24, 31, 0.78)',
+                backdropFilter: 'blur(6px)',
+                color: '#FFFFFF',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                zIndex: 10,
+              }}
+            >
+              <Maximize2 size={16} strokeWidth={2.2} />
+            </button>
+          )}
+          <div
+            className="d-flex h-100"
+            style={{
+              transform: `translateX(-${currentIndex * 100}%)`,
+              transition: 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          >
+            {slides.map((imgSrc, idx) => (
+              <div
+                key={`${project.id}-slide-${idx}`}
+                className="flex-shrink-0 w-100 h-100"
+                style={{ minWidth: '100%' }}
+              >
+                <img
+                  src={imgSrc}
+                  alt={`${project.alt} - view ${idx + 1}`}
+                  className="w-100 h-100 object-fit-cover d-block"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Left & Right Slider Controls */}
+          {totalSlides > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous project image"
+                className="btn position-absolute top-50 start-0 translate-middle-y ms-2 ms-sm-3 d-flex align-items-center justify-content-center project-slider-nav"
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '50%',
+                  backgroundColor: 'rgba(20, 24, 31, 0.72)',
+                  backdropFilter: 'blur(6px)',
+                  color: '#FFFFFF',
+                  border: '1px solid rgba(255, 255, 255, 0.22)',
+                  zIndex: 6,
+                }}
+              >
+                <ChevronLeft size={20} strokeWidth={2.2} />
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next project image"
+                className="btn position-absolute top-50 end-0 translate-middle-y me-2 me-sm-3 d-flex align-items-center justify-content-center project-slider-nav"
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '50%',
+                  backgroundColor: 'rgba(20, 24, 31, 0.72)',
+                  backdropFilter: 'blur(6px)',
+                  color: '#FFFFFF',
+                  border: '1px solid rgba(255, 255, 255, 0.22)',
+                  zIndex: 6,
+                }}
+              >
+                <ChevronRight size={20} strokeWidth={2.2} />
+              </button>
+            </>
+          )}
+
+          {/* Category Status Badge */}
           <span
             className="position-absolute bottom-0 start-0 m-3 px-3 py-1 rounded-1 text-uppercase fw-bold"
             style={{
@@ -96,10 +255,58 @@ export default function ProjectDetailModal({ project, onClose, onBookSimilar }) 
               fontFamily: 'var(--font-body)',
               fontSize: '10.5px',
               letterSpacing: '0.09em',
+              zIndex: 6,
             }}
           >
             {project.category} • {project.status}
           </span>
+
+          {/* Slide Dots + Counter */}
+          {totalSlides > 1 && (
+            <div
+              className="position-absolute bottom-0 end-0 m-3 d-flex align-items-center gap-2 px-2 py-1 rounded-pill"
+              style={{
+                backgroundColor: 'rgba(20, 24, 31, 0.72)',
+                backdropFilter: 'blur(6px)',
+                zIndex: 6,
+              }}
+            >
+              <div className="d-flex align-items-center gap-1 ps-1">
+                {slides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-label={`View image ${idx + 1} of ${totalSlides}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveSlide(idx);
+                    }}
+                    className="p-0 border-0"
+                    style={{
+                      width: idx === currentIndex ? '16px' : '6px',
+                      height: '6px',
+                      borderRadius: '999px',
+                      backgroundColor:
+                        idx === currentIndex ? 'var(--color-primary-orange)' : 'rgba(255, 255, 255, 0.5)',
+                      transition: 'all 0.24s ease',
+                      cursor: 'pointer',
+                    }}
+                  />
+                ))}
+              </div>
+              <span
+                className="fw-semibold pe-1"
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: '11px',
+                  color: '#FFFFFF',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                {currentIndex + 1}/{totalSlides}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Body */}
@@ -282,6 +489,122 @@ export default function ProjectDetailModal({ project, onClose, onBookSimilar }) 
           </div>
         </div>
       </div>
+
+      {/* Fullscreen Image Lightbox */}
+      {isExpanded && slides[currentIndex] && (
+        <div
+          className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-2 p-sm-4"
+          style={{
+            backgroundColor: 'rgba(10, 12, 16, 0.95)',
+            backdropFilter: 'blur(10px)',
+            zIndex: 2150,
+            animation: 'fadeIn 0.18s ease-in-out',
+          }}
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsExpanded(false);
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Close Fullscreen Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsExpanded(false);
+            }}
+            aria-label="Exit full screen image"
+            className="btn position-absolute top-0 end-0 m-3 d-flex align-items-center justify-content-center"
+            style={{
+              width: '42px',
+              height: '42px',
+              borderRadius: '50%',
+              backgroundColor: 'rgba(255, 255, 255, 0.14)',
+              border: '1px solid rgba(255, 255, 255, 0.25)',
+              color: '#FFFFFF',
+              zIndex: 20,
+            }}
+          >
+            <X size={20} />
+          </button>
+
+          {/* Top Left Counter Pill */}
+          {totalSlides > 1 && (
+            <span
+              className="position-absolute top-0 start-0 m-3 px-3 py-1 rounded-pill fw-semibold"
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.14)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                color: '#FFFFFF',
+                fontFamily: 'var(--font-body)',
+                fontSize: '12px',
+                letterSpacing: '0.05em',
+                zIndex: 20,
+              }}
+            >
+              {currentIndex + 1} / {totalSlides}
+            </span>
+          )}
+
+          {/* Previous / Next Controls */}
+          {totalSlides > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={handlePrevSlide}
+                aria-label="Previous full screen image"
+                className="btn position-absolute top-50 start-0 translate-middle-y ms-2 ms-sm-4 d-flex align-items-center justify-content-center project-slider-nav"
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '50%',
+                  backgroundColor: 'rgba(20, 24, 31, 0.78)',
+                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  color: '#FFFFFF',
+                  zIndex: 20,
+                }}
+              >
+                <ChevronLeft size={22} />
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNextSlide}
+                aria-label="Next full screen image"
+                className="btn position-absolute top-50 end-0 translate-middle-y me-2 me-sm-4 d-flex align-items-center justify-content-center project-slider-nav"
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '50%',
+                  backgroundColor: 'rgba(20, 24, 31, 0.78)',
+                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  color: '#FFFFFF',
+                  zIndex: 20,
+                }}
+              >
+                <ChevronRight size={22} />
+              </button>
+            </>
+          )}
+
+          {/* Full Uncropped Image */}
+          <img
+            src={slides[currentIndex]}
+            alt={`${project.alt} - full view ${currentIndex + 1}`}
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '94vw',
+              maxHeight: '88dvh',
+              width: 'auto',
+              height: 'auto',
+              objectFit: 'contain',
+              borderRadius: '6px',
+              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.6)',
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }
