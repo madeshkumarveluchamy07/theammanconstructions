@@ -95,7 +95,7 @@ export default function Footer({ onNavigate }) {
           </div>
 
           {/* Column 2: Pages */}
-          <div className="col-6 col-md-4 col-lg-2 offset-lg-1">
+          <div className="col-12 col-md-4 col-lg-2 offset-lg-1">
             <h4
               className="fs-5 fw-semibold text-white mb-3"
               style={{ fontFamily: "var(--font-body)", fontSize: "20px" }}
@@ -205,7 +205,7 @@ export default function Footer({ onNavigate }) {
           </div>
 
           {/* Column 3: Utilities */}
-          <div className="col-6 col-md-4 col-lg-2">
+          <div className="col-12 col-md-4 col-lg-2">
             <h4
               className="fs-5 fw-semibold text-white mb-3"
               style={{ fontFamily: "var(--font-body)", fontSize: "20px" }}

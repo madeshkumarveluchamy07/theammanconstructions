@@ -75,6 +75,8 @@ export default function AboutTeam() {
                 <img
                   src={member.image}
                   alt={member.alt}
+                  loading="lazy"
+                  decoding="async"
                   className="w-100 h-100 d-block"
                   style={{
                     objectFit: 'cover',

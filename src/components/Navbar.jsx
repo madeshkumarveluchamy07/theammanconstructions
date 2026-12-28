@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import navbarLogo from '../assets/amman_construction_logo_transparent.png';
+import navbarLogo from '../assets/amman_logo_optimized.png';
 
 export default function Navbar({ currentPage = 'home', onNavigate, onBookCall }) {
   const [isScrolled, setIsScrolled] = useState(false);

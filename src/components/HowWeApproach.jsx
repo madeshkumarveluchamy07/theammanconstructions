@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Home, PenTool, HardHat, ClipboardCheck } from "lucide-react";
+import processProjectBg from "../assets/project images/Misty_mountains/Misty Hillside Home and Garden.webp";
 
 const steps = [
   {
@@ -94,21 +95,35 @@ export default function HowWeApproach() {
       ref={sectionRef}
       className="position-relative overflow-hidden"
       style={{
-        backgroundImage: `url('/assets/process-bg.webp')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center top",
-        backgroundRepeat: "no-repeat",
+        backgroundColor: "#FBF1E6",
         paddingTop: "clamp(56px, 7vw, 84px)",
         paddingBottom: "clamp(56px, 7vw, 84px)",
       }}
     >
-      {/* Subtle lower readability wash over mountain ridges while preserving sunrise atmosphere */}
+      {/* Crisp full-bleed project background image */}
+      <img
+        src={processProjectBg}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+        style={{
+          objectPosition: "center center",
+          filter: "contrast(1.06) saturate(1.06)",
+          zIndex: 0,
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Light directional readability veil so the building stays crisp and dark text remains clear */}
       <div
         aria-hidden="true"
         className="position-absolute top-0 start-0 w-100 h-100"
         style={{
           background:
-            "linear-gradient(180deg, rgba(251, 241, 230, 0.05) 0%, rgba(251, 241, 230, 0.28) 52%, rgba(251, 241, 230, 0.72) 100%)",
+            "linear-gradient(180deg, rgba(251, 241, 230, 0.22) 0%, rgba(251, 241, 230, 0.14) 45%, rgba(251, 241, 230, 0.54) 100%)",
+          zIndex: 0,
           pointerEvents: "none",
         }}
       />
@@ -119,13 +134,24 @@ export default function HowWeApproach() {
           className="mb-4 mb-lg-5 mobile-center-content text-center text-lg-start"
           style={{ maxWidth: "640px" }}
         >
-          <span className="section-tag with-line">our Process</span>
-          <h2 className="section-title mb-3">
+          <span
+            className="section-tag with-line"
+            style={{ textShadow: "0 1px 10px rgba(255, 255, 255, 0.85)" }}
+          >
+            our Process
+          </span>
+          <h2
+            className="section-title mb-3"
+            style={{ textShadow: "0 2px 14px rgba(255, 255, 255, 0.72)" }}
+          >
             HOW WE <span className="text-orange">BUILD</span>
           </h2>
           <p
-            className="section-description mx-auto mx-lg-0"
-            style={{ color: "#2D3748" }}
+            className="section-description mx-auto mx-lg-0 fw-medium"
+            style={{
+              color: "#14181F",
+              textShadow: "0 1px 12px rgba(255, 255, 255, 0.92)",
+            }}
           >
             Our four-stage process supports every Kodaikanal residence and
             commercial building from initial site inspection to final handover.
@@ -213,24 +239,21 @@ export default function HowWeApproach() {
           </div>
         </div>
 
-        {/* ── MOBILE / TABLET VIEW (< 992px): Centered Animated Vertical Flowchart ── */}
+        {/* ── MOBILE / TABLET VIEW (< 992px): Already-Filled Seamlessly Connected Vertical Flowchart ── */}
         <div
-          className="d-lg-none mt-4 mx-auto"
+          className="d-lg-none mt-4 mx-auto how-flow-mobile-wrap"
           style={{ maxWidth: "460px" }}
-          onClick={runSequence}
         >
-          <div className="d-flex flex-column align-items-center">
+          {/* Continuous full-height vertical orange spine connecting all 4 step cards without any gaps */}
+          <span className="how-flow-mobile-spine" aria-hidden="true" />
+
+          <div className="d-flex flex-column align-items-center position-relative">
             {steps.map((item, idx) => {
               const IconComp = item.icon;
-              const isLit = activeStep >= idx;
               const isLast = idx === steps.length - 1;
               return (
                 <React.Fragment key={item.step}>
-                  <div
-                    className={`how-flow-mobile-card w-100 text-center mobile-center-content${
-                      isLit ? " is-lit" : ""
-                    }`}
-                  >
+                  <div className="how-flow-mobile-card is-lit w-100 text-center mobile-center-content">
                     <div className="how-flow-circle how-flow-circle--sm mx-auto mb-3">
                       <IconComp size={28} strokeWidth={1.85} />
                     </div>
@@ -245,14 +268,7 @@ export default function HowWeApproach() {
 
                   {!isLast && (
                     <div className="how-flow-v-connector" aria-hidden="true">
-                      <span className="how-flow-v-base" />
-                      <span
-                        className={`how-flow-v-fill${isAnimated ? " is-filled" : ""}`}
-                        style={{ transitionDelay: `${idx * 1.5 + 0.25}s` }}
-                      />
-                      <span
-                        className={`how-flow-v-dot${activeStep > idx ? " is-lit" : ""}`}
-                      />
+                      <span className="how-flow-v-dot is-lit" />
                     </div>
                   )}
                 </React.Fragment>

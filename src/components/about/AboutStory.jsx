@@ -1,4 +1,5 @@
 import React from 'react';
+import aboutStoryImg from '../../assets/project images/Misty_mountains/Rustic Stone Cottage in Misty Hills.webp';
 
 /**
  * "Our Story" split section featuring a top eyebrow, hillside photograph on the left,
@@ -29,8 +30,10 @@ export default function AboutStory({ onViewMore }) {
               }}
             >
               <img
-                src="/assets/about-legacy.webp"
-                alt="Misty Mountain homes in Naidupuram, Kodaikanal"
+                src={aboutStoryImg}
+                alt="Misty Mountain stone cottage in Naidupuram, Kodaikanal"
+                loading="lazy"
+                decoding="async"
                 className="img-fluid w-100 d-block"
                 style={{
                   aspectRatio: '16 / 11',

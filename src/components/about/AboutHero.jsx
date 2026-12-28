@@ -9,17 +9,34 @@ export default function AboutHero() {
     <section
       id="about-hero"
       aria-label="The Amman Constructions office with company signboard in Kodaikanal"
-      className="about-hero-full position-relative text-white d-flex flex-column justify-content-between"
+      className="about-hero-full position-relative overflow-hidden text-white d-flex flex-column justify-content-between"
       style={{
-        backgroundImage: `linear-gradient(90deg, rgba(14, 18, 23, 0.72) 0%, rgba(14, 18, 23, 0.42) 48%, rgba(14, 18, 23, 0.14) 100%), url('/assets/about%20hero%20page.webp')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center center",
-        backgroundRepeat: "no-repeat",
+        backgroundColor: "#14181F",
         paddingTop: "clamp(110px, 15vh, 145px)",
         paddingBottom: "clamp(36px, 6vh, 56px)",
       }}
     >
-      <div className="container-custom flex-grow-1 d-flex flex-column justify-content-center my-auto">
+      <img
+        src="/assets/about_hero.webp"
+        alt="The Amman Constructions office signboard in Kodaikanal"
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+        className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+        style={{ objectPosition: "center center", zIndex: 0 }}
+      />
+      <div
+        aria-hidden="true"
+        className="position-absolute top-0 start-0 w-100 h-100"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(14, 18, 23, 0.74) 0%, rgba(14, 18, 23, 0.44) 48%, rgba(14, 18, 23, 0.14) 100%)",
+          zIndex: 0,
+          pointerEvents: "none",
+        }}
+      />
+
+      <div className="container-custom position-relative flex-grow-1 d-flex flex-column justify-content-center my-auto" style={{ zIndex: 1 }}>
         <div className="row">
           <div className="col-12 col-lg-8 col-xl-7 mobile-center-content text-center text-lg-start">
             {/* Top Glass Badge */}
@@ -81,7 +98,7 @@ export default function AboutHero() {
       </div>
 
       {/* Bottom Stamp with Vertical Orange Line (KODAI / EST 1989) */}
-      <div className="container-custom mt-2 d-flex justify-content-center justify-content-lg-start">
+      <div className="container-custom position-relative mt-2 d-flex justify-content-center justify-content-lg-start" style={{ zIndex: 1 }}>
         <div className="d-inline-flex align-items-center gap-3">
           <span
             aria-hidden="true"

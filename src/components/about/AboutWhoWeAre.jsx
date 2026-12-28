@@ -1,4 +1,7 @@
 import React from 'react';
+import aboutPrimaryImg from '../../assets/project images/Misty_mountains/Misty Mountain Townhouse Estate.webp';
+import aboutInsetOneImg from '../../assets/project images/Mother_thresa_womens_university/Administrative Block and Landscaped Grounds.webp';
+import aboutInsetTwoImg from '../../assets/project images/Stone House Entrance Among Forested Hills.webp';
 
 /**
  * "Who we are" split section with narrative copy on the left and a large
@@ -65,8 +68,10 @@ export default function AboutWhoWeAre({ onViewMore }) {
                 }}
               >
                 <img
-                  src="/assets/about-legacy.webp"
+                  src={aboutPrimaryImg}
                   alt="Misty Mountain homes in Naidupuram, Kodaikanal"
+                  loading="lazy"
+                  decoding="async"
                   className="w-100 h-100 object-fit-cover d-block"
                 />
               </div>
@@ -80,8 +85,10 @@ export default function AboutWhoWeAre({ onViewMore }) {
                 }}
               >
                 <img
-                  src="/assets/project-1.webp"
-                  alt="Terracotta roof villa craftsmanship"
+                  src={aboutInsetOneImg}
+                  alt="Mother Theresa Women's University Administrative Block"
+                  loading="lazy"
+                  decoding="async"
                   className="w-100 h-100 object-fit-cover d-block"
                 />
               </div>
@@ -95,8 +102,10 @@ export default function AboutWhoWeAre({ onViewMore }) {
                 }}
               >
                 <img
-                  src="/assets/project-2.webp"
-                  alt="Stone courtyard detail"
+                  src={aboutInsetTwoImg}
+                  alt="Granite hillside residence in Attuvampatty, Kodaikanal"
+                  loading="lazy"
+                  decoding="async"
                   className="w-100 h-100 object-fit-cover d-block"
                 />
               </div>

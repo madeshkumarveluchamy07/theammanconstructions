@@ -97,6 +97,8 @@ export default function ProjectsPortfolioGrid({ onSelectProject }) {
                     <img
                       src={project.image}
                       alt={project.alt}
+                      loading="lazy"
+                      decoding="async"
                       className="w-100 h-100 object-fit-cover d-block"
                       style={{ transition: 'transform 0.45s ease' }}
                       onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}

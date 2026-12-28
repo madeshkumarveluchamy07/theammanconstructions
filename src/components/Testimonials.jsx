@@ -196,24 +196,21 @@ export default function Testimonials() {
                   style={{ borderTop: "1px solid rgba(0, 0, 0, 0.06)" }}
                 >
                   <div
+                    aria-hidden="true"
+                    className="d-flex align-items-center justify-content-center fw-bold"
                     style={{
                       width: "46px",
                       height: "46px",
                       borderRadius: "50%",
-                      overflow: "hidden",
                       flexShrink: 0,
                       border: "1.5px solid #FC3F04",
+                      backgroundColor: "rgba(252, 63, 4, 0.1)",
+                      color: "#FC3F04",
+                      fontFamily: "var(--font-body)",
+                      fontSize: "18px",
                     }}
                   >
-                    <img
-                      src={item.avatar}
-                      alt={item.name}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                      }}
-                    />
+                    {item.name.trim().charAt(0).toUpperCase()}
                   </div>
                   <div>
                     <h4

@@ -6,19 +6,19 @@ export default function RootedPresence({ onExplorePresence }) {
       id="presence"
       className="position-relative overflow-hidden"
       style={{
-        backgroundImage: `url('/assets/mountain-morning-bg.webp')`,
+        backgroundImage: `url('/assets/mountain_back.webp')`,
         backgroundSize: "cover",
         backgroundPosition: "center center",
         backgroundRepeat: "no-repeat",
         padding: "clamp(56px, 7vw, 90px) 0",
       }}
     >
-      {/* Subtle warm wash overlay */}
+      {/* Subtle warm wash overlay preserving dark typography readability over mountain slopes */}
       <div
         className="position-absolute top-0 start-0 w-100 h-100"
         style={{
           background:
-            "linear-gradient(180deg, rgba(251, 241, 230, 0.4) 0%, rgba(251, 241, 230, 0.15) 50%, rgba(251, 241, 230, 0.4) 100%)",
+            "linear-gradient(180deg, rgba(251, 241, 230, 0.55) 0%, rgba(251, 241, 230, 0.44) 50%, rgba(251, 241, 230, 0.68) 100%)",
           pointerEvents: "none",
         }}
       />

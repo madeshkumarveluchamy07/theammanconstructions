@@ -61,7 +61,7 @@ function spaRouteFallbackPlugin() {
 
       const htmlContent = fs.readFileSync(indexFile, 'utf-8');
       for (const [route, seo] of Object.entries(routeSeo)) {
-        const routeHtml = htmlContent
+        let routeHtml = htmlContent
           .replace(/<title>.*?<\/title>/, `<title>${seo.title}</title>`)
           .replace(
             /<meta name="description" content="[^"]*"\s*\/?>/,
@@ -83,6 +83,13 @@ function spaRouteFallbackPlugin() {
             /<meta property="og:url" content="[^"]*"\s*\/?>/,
             `<meta property="og:url" content="${seo.canonical}" />`,
           );
+
+        if (route === 'about') {
+          routeHtml = routeHtml.replace(
+            '</head>',
+            '    <link rel="preload" as="image" href="/assets/about_hero.webp" fetchpriority="high" />\n  </head>',
+          );
+        }
 
         const routeDir = path.join(resolvedOut, route);
         fs.mkdirSync(routeDir, { recursive: true });

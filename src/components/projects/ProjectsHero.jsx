@@ -1,4 +1,5 @@
 import React from 'react';
+import projectsHeroImg from '../../assets/project images/Misty Hillside Stone Estate.webp';
 
 /**
  * Full-screen Hero Banner for the Projects page featuring the architectural backdrop,
@@ -8,18 +9,35 @@ export default function ProjectsHero() {
   return (
     <section
       id="projects-hero"
-      className="about-hero-full position-relative text-white d-flex flex-column justify-content-end"
+      className="about-hero-full position-relative overflow-hidden text-white d-flex flex-column justify-content-end"
       style={{
-        backgroundImage: `linear-gradient(180deg, rgba(14, 18, 23, 0.25) 0%, rgba(14, 18, 23, 0.38) 52%, rgba(14, 18, 23, 0.84) 100%), url('/assets/service-div-1.webp')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center center',
-        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#14181F',
         paddingTop: 'clamp(110px, 15vh, 145px)',
         paddingBottom: 'clamp(36px, 6vh, 56px)',
       }}
     >
+      <img
+        src={projectsHeroImg}
+        alt="Stone hillside villa with clay tile roof built by The Amman Constructions in Kodaikanal"
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+        className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+        style={{ objectPosition: 'center center', zIndex: 0 }}
+      />
+      <div
+        aria-hidden="true"
+        className="position-absolute top-0 start-0 w-100 h-100"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(14, 18, 23, 0.25) 0%, rgba(14, 18, 23, 0.42) 52%, rgba(14, 18, 23, 0.85) 100%)',
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
+
       {/* Bottom Stamp + Two-Line Portfolio Description */}
-      <div className="container-custom">
+      <div className="container-custom position-relative" style={{ zIndex: 1 }}>
         <div className="d-flex flex-column flex-md-row align-items-center justify-content-center justify-content-lg-start gap-3 gap-md-4 mobile-center-content">
           {/* KODAI / EST 1989 Stamp with Vertical Orange Line */}
           <div className="d-inline-flex align-items-center gap-3 flex-shrink-0">

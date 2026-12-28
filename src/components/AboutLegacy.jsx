@@ -1,4 +1,5 @@
 import React from "react";
+import mistyMountainLegacyImg from "../assets/project images/Misty_mountains/Misty Mountain Townhouse Estate.webp";
 
 export default function AboutLegacy({ onLearnMore }) {
   return (
@@ -66,8 +67,10 @@ export default function AboutLegacy({ onLearnMore }) {
                 }}
               >
                 <img
-                  src="/assets/about-legacy.webp"
-                  alt="Crafting a legacy in Kodaikanal hills"
+                  src={mistyMountainLegacyImg}
+                  alt="Misty Mountain residential development in Naidupuram, Kodaikanal"
+                  loading="lazy"
+                  decoding="async"
                   className="img-fluid w-100 d-block"
                   style={{
                     aspectRatio: "16 / 11",

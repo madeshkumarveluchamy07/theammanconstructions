@@ -56,10 +56,12 @@ export default function FeaturedProjects({ onSelectProject }) {
               >
                 {/* Image Container */}
                 <div className="overflow-hidden" style={{ height: "260px" }}>
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-100 h-100 object-fit-cover"
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-100 h-100 object-fit-cover"
                     style={{ transition: "transform 0.4s ease" }}
                     onMouseEnter={(e) =>
                       (e.currentTarget.style.transform = "scale(1.06)")

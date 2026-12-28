@@ -646,16 +646,12 @@ div[style*="backgroundImage"] {
   pointer-events: none;
 }
 
-.entry-gate-bg-blur {
-  position: absolute;
-  inset: 0;
+.entry-gate-picture {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  filter: blur(18px) brightness(0.92);
-  transform: scale(1.08);
-  pointer-events: none;
+  display: block;
 }
 
 .entry-gate-image {
@@ -667,27 +663,6 @@ div[style*="backgroundImage"] {
   object-position: center center;
   display: block;
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
-}
-
-/* On narrow portrait phones, blend full-width crisp artwork seamlessly so the logo is never cropped */
-@media (max-width: 767.98px) and (orientation: portrait) {
-  .entry-gate-image {
-    object-fit: contain;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 10%,
-      rgba(0, 0, 0, 1) 24%,
-      rgba(0, 0, 0, 1) 76%,
-      transparent 90%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 10%,
-      rgba(0, 0, 0, 1) 24%,
-      rgba(0, 0, 0, 1) 76%,
-      transparent 90%
-    );
-  }
 }
 
 .entry-gate-scrim {
@@ -780,16 +755,32 @@ div[style*="backgroundImage"] {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 
-/* Touch devices & keyboard focus fallback */
+/* Touch devices & draggable CLICK HERE badge */
 .entry-touch-cta {
   position: absolute;
   left: 50%;
   bottom: clamp(32px, 8vh, 64px);
-  transform: translateX(-50%);
-  z-index: 4;
+  z-index: 6;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  cursor: grab;
+  transition: opacity 0.3s ease;
+}
+
+.entry-touch-cta.is-dragging {
+  cursor: grabbing;
+}
+
+.entry-touch-cta.is-dragging .entry-logo-badge--touch .entry-logo-img {
+  animation: none;
+  transform: scale(1.08);
+  filter:
+    drop-shadow(0 10px 22px rgba(252, 63, 4, 0.38))
+    drop-shadow(0 0 16px rgba(255, 255, 255, 0.78));
 }
 
 .entry-gate-screen:focus-visible .entry-touch-cta {
@@ -799,6 +790,7 @@ div[style*="backgroundImage"] {
 @media (hover: none), (pointer: coarse) {
   .entry-touch-cta {
     opacity: 1;
+    pointer-events: auto;
   }
 
   .entry-logo-badge--touch .entry-logo-img {
@@ -1031,6 +1023,16 @@ div[style*="backgroundImage"] {
   padding: 0 6px;
 }
 
+.how-flow-col .how-flow-title {
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.92);
+}
+
+.how-flow-col .how-flow-desc {
+  color: #14181F;
+  font-weight: 500;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.96);
+}
+
 .how-flow-title {
   font-family: var(--font-body);
   font-size: 20px;
@@ -1048,28 +1050,41 @@ div[style*="backgroundImage"] {
   margin: 0 auto;
 }
 
-/* Mobile / Tablet Vertical Animated Flowchart (< 992px) */
-.how-flow-mobile-card {
-  background-color: rgba(255, 252, 248, 0.88);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(252, 63, 4, 0.16);
-  border-radius: 14px;
-  padding: 24px 20px;
-  box-shadow: 0 8px 24px rgba(20, 24, 31, 0.06);
-  opacity: 0.72;
-  transform: translateY(10px);
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
+/* Mobile / Tablet Pre-Filled Connected Vertical Flowchart (< 992px) */
+.how-flow-mobile-wrap {
+  position: relative;
 }
 
-.how-flow-mobile-card.is-lit {
+.how-flow-mobile-spine {
+  position: absolute;
+  top: 40px;
+  bottom: 40px;
+  left: 50%;
+  width: 3.5px;
+  transform: translateX(-50%);
+  background-color: #FC3F04;
+  box-shadow: 0 0 8px rgba(252, 63, 4, 0.38);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.how-flow-mobile-card {
+  position: relative;
+  z-index: 1;
+  background-color: #FFFDF9;
+  border: 1.5px solid rgba(252, 63, 4, 0.45);
+  border-radius: 14px;
+  padding: 24px 20px;
+  box-shadow: 0 10px 28px rgba(20, 24, 31, 0.08);
   opacity: 1;
-  transform: translateY(0);
-  border-color: rgba(252, 63, 4, 0.45);
-  box-shadow: 0 12px 30px rgba(20, 24, 31, 0.1);
+  transform: none;
+}
+
+.how-flow-mobile-card.is-lit .how-flow-circle {
+  border-color: #FC3F04;
+  color: #FC3F04;
+  transform: scale(1);
+  box-shadow: 0 10px 26px rgba(252, 63, 4, 0.22);
 }
 
 .how-flow-circle--sm {
@@ -1090,56 +1105,23 @@ div[style*="backgroundImage"] {
 
 .how-flow-v-connector {
   position: relative;
+  z-index: 1;
   width: 24px;
-  height: 46px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.how-flow-v-base {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(252, 63, 4, 0.3) 0 5px,
-    transparent 5px 10px
-  );
-}
-
-.how-flow-v-fill {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 3.5px;
-  background-color: #FC3F04;
-  transform-origin: top center;
-  transform: scaleY(0);
-  transition: transform 1.25s cubic-bezier(0.32, 0.82, 0.35, 1);
-  box-shadow: 0 0 8px rgba(252, 63, 4, 0.45);
-}
-
-.how-flow-v-fill.is-filled {
-  transform: scaleY(1);
-}
-
 .how-flow-v-dot {
   position: relative;
-  z-index: 1;
-  width: 10px;
-  height: 10px;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background-color: #FFF9F2;
-  border: 2px solid rgba(252, 63, 4, 0.35);
-  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-}
-
-.how-flow-v-dot.is-lit {
   background-color: #FC3F04;
-  border-color: #FC3F04;
-  transform: scale(1.15);
+  border: 2px solid #FFFDF9;
+  box-shadow: 0 0 0 2px #FC3F04;
 }
 
 /* Project Detail Modal Image Slider Arrow Hover */

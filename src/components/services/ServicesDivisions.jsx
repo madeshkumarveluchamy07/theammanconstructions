@@ -202,6 +202,8 @@ export default function ServicesDivisions({ onEstimate }) {
                         <img
                           src={divItem.image}
                           alt={divItem.alt}
+                          loading="lazy"
+                          decoding="async"
                           className="w-100 d-block services-division-img"
                           style={{
                             transition: "transform 0.45s ease",

@@ -125,6 +125,15 @@ export default function App() {
     if (ogUrlEl) ogUrlEl.setAttribute("content", meta.canonical);
   }, [currentPage]);
 
+  useEffect(() => {
+    if (!hasEntered || currentPage === "about") return undefined;
+    const timer = setTimeout(() => {
+      const preloadImg = new Image();
+      preloadImg.src = "/assets/about_hero.webp";
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [hasEntered, currentPage]);
+
   const handleNavigate = useCallback((targetPage, sectionId = null) => {
     const nextUrl =
       targetPage === "about"

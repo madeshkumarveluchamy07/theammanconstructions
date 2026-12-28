@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { RollingDigit } from "./RollingDigit";
+import updatedBridgeBg from "../assets/project images/thandigudi-steel-bridge/01.webp";
 
 // Counter Column Component
 function CounterColumn({
@@ -147,11 +148,11 @@ export default function StatsBanner() {
         padding: "0",
       }}
     >
-      {/* 100% Full-Width Edge-to-Edge Photo Banner using user-added backgroundimagescounter.webp */}
+      {/* 100% Full-Width Edge-to-Edge Photo Banner using updated Kallakinaru Steel Bridge photo */}
       <div
         className="w-100 position-relative d-flex align-items-center justify-content-center"
         style={{
-          backgroundImage: `url('/assets/backgroundimagescounter.webp')`,
+          backgroundImage: `url("${updatedBridgeBg}")`,
           backgroundSize: "cover",
           backgroundPosition: "center center",
           backgroundRepeat: "no-repeat",

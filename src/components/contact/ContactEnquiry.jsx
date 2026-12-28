@@ -310,8 +310,9 @@ export default function ContactEnquiry() {
                         className="form-select shadow-none contact-field"
                         style={fieldStyle}
                       >
-                        <option value="₹1.00 Crore - ₹2.50 Crores">₹1.00 Crore - ₹2.50 Crores</option>
+                        <option value="Below ₹50 Lakhs">Below ₹50 Lakhs</option>
                         <option value="₹50 Lakhs - ₹1.00 Crore">₹50 Lakhs - ₹1.00 Crore</option>
+                        <option value="₹1.00 Crore - ₹2.50 Crores">₹1.00 Crore - ₹2.50 Crores</option>
                         <option value="₹2.50 Crores - ₹5.00 Crores">₹2.50 Crores - ₹5.00 Crores</option>
                         <option value="Above ₹5.00 Crores">Above ₹5.00 Crores</option>
                         <option value="Commercial / Institutional Tender">Commercial / Institutional Tender</option>

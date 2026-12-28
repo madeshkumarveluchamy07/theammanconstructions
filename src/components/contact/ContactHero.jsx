@@ -1,4 +1,5 @@
 import React from 'react';
+import contactHeroImg from '../../assets/project images/Misty_mountains/Hillside Stone House and Garden.webp';
 
 /**
  * Full-screen Contact Page Hero Banner ("DIRECT ESTATE ADVISORY / LET'S BUILD TOGETHER")
@@ -8,17 +9,34 @@ export default function ContactHero() {
   return (
     <section
       id="contact-hero"
-      className="about-hero-full position-relative text-white d-flex flex-column justify-content-between"
+      className="about-hero-full position-relative overflow-hidden text-white d-flex flex-column justify-content-between"
       style={{
-        backgroundImage: `linear-gradient(90deg, rgba(14, 18, 23, 0.65) 0%, rgba(14, 18, 23, 0.36) 48%, rgba(14, 18, 23, 0.08) 100%), url('/assets/contact-hero-bg.webp')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center center',
-        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#14181F',
         paddingTop: 'clamp(110px, 15vh, 145px)',
         paddingBottom: 'clamp(36px, 6vh, 56px)',
       }}
     >
-      <div className="container-custom flex-grow-1 d-flex flex-column justify-content-center my-auto">
+      <img
+        src={contactHeroImg}
+        alt="Terraced stone hillside bungalow overlooking Kodaikanal valley"
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+        className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+        style={{ objectPosition: 'center center', zIndex: 0 }}
+      />
+      <div
+        aria-hidden="true"
+        className="position-absolute top-0 start-0 w-100 h-100"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(14, 18, 23, 0.72) 0%, rgba(14, 18, 23, 0.42) 48%, rgba(14, 18, 23, 0.12) 100%)',
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
+
+      <div className="container-custom position-relative flex-grow-1 d-flex flex-column justify-content-center my-auto" style={{ zIndex: 1 }}>
         <div className="row">
           <div className="col-12 col-lg-8 col-xl-7 text-center text-lg-start mobile-center-content">
             {/* Top Glass Pill Badge */}
@@ -77,7 +95,7 @@ export default function ContactHero() {
       </div>
 
       {/* Bottom Stamp with Vertical Orange Line */}
-      <div className="container-custom mt-2 d-flex justify-content-center justify-content-lg-start">
+      <div className="container-custom position-relative mt-2 d-flex justify-content-center justify-content-lg-start" style={{ zIndex: 1 }}>
         <div className="d-inline-flex align-items-center gap-3">
           <span
             aria-hidden="true"

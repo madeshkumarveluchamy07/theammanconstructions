@@ -1,4 +1,5 @@
 import React from 'react';
+import servicesHeroImg from '../../assets/project images/Stone House Entrance Among Forested Hills.webp';
 
 /**
  * Full-screen Hero Banner for the Services page ("HILLSIDE ARCHITECTURAL MASTERY / WHAT WE BUILD FOR YOU").
@@ -7,17 +8,34 @@ export default function ServicesHero() {
   return (
     <section
       id="services-hero"
-      className="about-hero-full position-relative text-white d-flex flex-column justify-content-between"
+      className="about-hero-full position-relative overflow-hidden text-white d-flex flex-column justify-content-between"
       style={{
-        backgroundImage: `linear-gradient(90deg, rgba(14, 18, 23, 0.72) 0%, rgba(14, 18, 23, 0.42) 50%, rgba(14, 18, 23, 0.12) 100%), url('/assets/services-hero-bg.webp')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center center',
-        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#14181F',
         paddingTop: 'clamp(110px, 15vh, 145px)',
         paddingBottom: 'clamp(36px, 6vh, 56px)',
       }}
     >
-      <div className="container-custom flex-grow-1 d-flex flex-column justify-content-center my-auto">
+      <img
+        src={servicesHeroImg}
+        alt="Granite hillside villa engineered by The Amman Constructions in Attuvampatty, Kodaikanal"
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+        className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+        style={{ objectPosition: 'center center', zIndex: 0 }}
+      />
+      <div
+        aria-hidden="true"
+        className="position-absolute top-0 start-0 w-100 h-100"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(14, 18, 23, 0.78) 0%, rgba(14, 18, 23, 0.48) 50%, rgba(14, 18, 23, 0.14) 100%)',
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
+
+      <div className="container-custom position-relative flex-grow-1 d-flex flex-column justify-content-center my-auto" style={{ zIndex: 1 }}>
         <div className="row">
           <div className="col-12 col-lg-8 col-xl-7 text-center text-lg-start mobile-center-content">
             {/* Top Badge */}
@@ -76,7 +94,7 @@ export default function ServicesHero() {
       </div>
 
       {/* Bottom Stamp with Vertical Orange Line */}
-      <div className="container-custom mt-2 d-flex justify-content-center justify-content-lg-start">
+      <div className="container-custom position-relative mt-2 d-flex justify-content-center justify-content-lg-start" style={{ zIndex: 1 }}>
         <div className="d-inline-flex align-items-center gap-3">
           <span
             aria-hidden="true"
