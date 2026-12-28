@@ -35,14 +35,20 @@ function getPageFromLocation() {
   if (
     path === "/services" ||
     path.startsWith("/services/") ||
-    hash === "#/services"
+    path === "/service" ||
+    path.startsWith("/service/") ||
+    hash === "#/services" ||
+    hash === "#/service"
   ) {
     return "services";
   }
   if (
     path === "/projects" ||
     path.startsWith("/projects/") ||
-    hash === "#/projects"
+    path === "/project" ||
+    path.startsWith("/project/") ||
+    hash === "#/projects" ||
+    hash === "#/project"
   ) {
     return "projects";
   }
@@ -61,20 +67,45 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPage(getPageFromLocation());
+      const next = getPageFromLocation();
+      if (next !== "home") {
+        setHasEntered(true);
+      }
+      setCurrentPage(next);
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   useEffect(() => {
+    const baseUrl = "https://theammanconstructions.com";
     const seoByPage = {
       about: {
+        canonical: `${baseUrl}/about`,
         title: "About Us | The Amman Constructions, Kodaikanal",
         description:
           "Meet The Amman Constructions, building homes, institutions and public works in Kodaikanal since 1989. See our story, strengths and FAQs.",
       },
+      services: {
+        canonical: `${baseUrl}/services`,
+        title: "Services | The Amman Constructions, Kodaikanal",
+        description:
+          "Hillside residential, commercial, institutional, real estate, hospitality, renovation and infrastructure construction in Kodaikanal.",
+      },
+      projects: {
+        canonical: `${baseUrl}/projects`,
+        title: "Projects | The Amman Constructions, Kodaikanal",
+        description:
+          "Explore completed homes, campuses, civic landmarks, roads and infrastructure projects by The Amman Constructions in Kodaikanal.",
+      },
+      contact: {
+        canonical: `${baseUrl}/contact`,
+        title: "Contact Us | The Amman Constructions, Kodaikanal",
+        description:
+          "Connect with The Amman Constructions in Kodaikanal for residential, commercial, institutional and turnkey building consultations.",
+      },
       home: {
+        canonical: `${baseUrl}/`,
         title: "Construction Company in Kodaikanal | The Amman Constructions",
         description:
           "House, villa, commercial and renovation construction in Kodaikanal. The Amman Constructions, building since 1989. Book a call today.",
@@ -83,9 +114,15 @@ export default function App() {
     const meta = seoByPage[currentPage] || seoByPage.home;
     document.title = meta.title;
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) {
-      descEl.setAttribute("content", meta.description);
-    }
+    if (descEl) descEl.setAttribute("content", meta.description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute("href", meta.canonical);
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    if (ogTitleEl) ogTitleEl.setAttribute("content", meta.title);
+    const ogDescEl = document.querySelector('meta[property="og:description"]');
+    if (ogDescEl) ogDescEl.setAttribute("content", meta.description);
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.setAttribute("content", meta.canonical);
   }, [currentPage]);
 
   const handleNavigate = useCallback((targetPage, sectionId = null) => {

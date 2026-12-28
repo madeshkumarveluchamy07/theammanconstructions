@@ -75,6 +75,7 @@ export default function EntryGate({ onEnter }) {
     <div
       role="button"
       tabIndex={0}
+      data-nosnippet
       aria-label="Click here to enter The Amman Constructions website"
       onClick={handleEnter}
       onKeyDown={handleKeyDown}
